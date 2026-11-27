@@ -285,13 +285,33 @@ $137.5^\circ$ torque) to separate the effect of the Capture trigger from the eff
   Using the **exact same per-token Capture trigger**, simply halting ($v=0$) achieves **100.0% ± 0.0%** on v2 and
   **0.538 ± 0.022** on v3 (+0.306 over baseline, $>3\sigma$, taking $n=12$ @ 96 from 15.2% to **94.5%** and $n=24$ @ 96
   from 5.2% to **51.4%**) — all **zero-shot at inference time without retraining**.
-- **Why Halt beats Torque here:** once a token is captured, rotating its update injects rotating perturbations into
-  neighboring tokens via attention, whereas halting leaves a clean, settled representation for downstream neighbors to read.
+- **Why Halt beats Torque here (hypothesis, not tested):** once a token is captured, rotating its update may inject
+  rotating perturbations into neighboring tokens via attention, whereas halting leaves a settled representation for
+  neighbors to read. No experiment here isolates this mechanism.
 - **Limitation under heavy step noise ($\sigma=1.5$):** on noisy v2, random step noise kept $\cos(u^{(t)}, u^{(t-1)})$
-  below threshold so Capture did not fire (`cap = 0.00`), falling back safely to baseline (44.4%).
+  below threshold so Capture did not fire (`cap = 0.00`), falling back to baseline (44.4%).
 
-**Main takeaway:** The genuinely valuable discovery from the Storage-Ring line of work is the **per-token, parameter-free
-Capture criterion** (low brittleness / direction lock + readout sharpness). Once Capture fires, **halting beats torque**.
+### Caveats (added after review)
+
+1. **Not a new idea.** Halting a token once its hidden state stops changing (state saturation, measured by cosine
+   similarity between consecutive states) and its softmax is confident is essentially the exit rule of
+   **CALM** (Schuster et al., *Confident Adaptive Language Modeling*, NeurIPS 2022), applied here across loop iterations
+   instead of layers. Recurrent-depth models use similar convergence-based exits (e.g., Geiping et al., 2025).
+   What this section shows is that such a rule works well on these looped toy tasks, not a new discovery.
+2. **It supports route A, not route B.** Halting is dissipation (the state stops). Its win over torque is evidence
+   *against* the conservative storage-ring idea (Sections 2–4) on these tasks, not for it.
+3. **Halt was pre-registered as an ablation, not as the primary hypothesis.** The pre-registered primary claims were about
+   torque (K1 passed on v2, K2 failed on v3). The Halt result is a strong secondary finding: it beat baseline on every
+   seed (v3 per-seed: 0.515 / 0.569 / 0.531 vs. 0.159 / 0.371 / 0.167).
+4. **Baseline checkpoints are not reproducible across runs.** The same seeds (42, 123, 777) retrained here gave v3
+   baseline scores 0.159 / 0.371 / 0.167, versus 0.493 / 0.557 / 0.265 in Section-5 runs of `PAPER.md` (likely CPU
+   thread-count nondeterminism amplified by this task's high variance). All methods in this section share the same
+   checkpoints, so comparisons *within* the table are fair, but numbers must not be compared with `PAPER.md`
+   (e.g., Lenz radial 0.587 was measured on different checkpoints).
+
+**Main takeaway (revised):** a parameter-free, per-token convergence + confidence exit rule (CALM-style) applied
+across loop iterations fixes overthinking on both toy tasks without retraining. Once it fires, halting beats torque,
+which favors dissipation over conservation for these tasks.
 
 ## References
 
@@ -300,6 +320,7 @@ Capture criterion** (low brittleness / direction lock + readout sharpness). Once
 - Hopfield, J. J. (1982). Neural networks and physical systems with emergent collective computational abilities. *PNAS*, 79(8).
 - Kim, S. S., Rouault, H., Druckmann, S., & Jayaraman, V. (2017). Ring attractor dynamics in the *Drosophila* central brain. *Science*, 356(6340).
 - Papyan, V., Han, X. Y., & Donoho, D. L. (2020). Prevalence of neural collapse during the terminal phase of deep learning training. *PNAS*, 117(40).
+- Schuster, T., Fisch, A., Gupta, J., Dehghani, M., Bahri, D., Tran, V. Q., Tay, Y., & Metzler, D. (2022). Confident adaptive language modeling. *NeurIPS*.
 - Spitzer, L. (1958). The stellarator concept. *Physics of Fluids*, 1(4).
 - Wu, R., & Papyan, V. (2024). Linguistic collapse: neural collapse in (large) language models. *NeurIPS*.
 - Zhang, K. (1996). Representation of spatial orientation by the intrinsic dynamics of the head-direction cell ensemble. *Journal of Neuroscience*, 16(6).
