@@ -30,6 +30,13 @@ gave the best mean on the length-extrapolation task (not statistically significa
 
 ![v3](fig_v3_prefix_xor.png)
 
+## Next: Storage-Ring Reasoning (theory, untested)
+
+The experiments suggest the "magnetic field" idea was aimed at the wrong target. **[THEORY.md](THEORY.md)** proposes a revised,
+self-consistent framework: answers are stored as conserved circulation inside magnetically confined "pipes" (like a particle
+accelerator storage ring), entered via a one-time Lenz brake, installed as a fixed scaffold in a trained model, and allowed to
+twist slowly with context. It includes parameter ranges and 9 falsifiable predictions. None of it has been tested yet.
+
 ## Reproduce
 
 ```bash
