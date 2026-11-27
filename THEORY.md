@@ -194,6 +194,39 @@ between them. Hard limits come from stability arguments; recommended values must
 4. **Middle layers.** States inside the loop are not guaranteed to live in the output geometry; the scaffold is best placed near the loop output.
 5. **Late insight.** The Transfer phase allows changing answers, but when a switch should fire is undefined so far.
 
+## 11. Torque as a cure for drift (hypothesis, planned test)
+
+**Observation to fix.** Trained with 6 loops and tested with 64, the untreated loop drops from 100% to about 67% accuracy,
+and the hidden-state norm grows roughly linearly (about 60 at $T=6$, about 760 at $T=64$). The block pushes in nearly the
+same direction every step, so displacement grows like $t\,\|c\|$.
+
+**Idea.** Rotate each step's push by an angle $\theta$ before adding it. A constant push $c$ rotated by $\theta$ per step and
+summed stays bounded:
+
+$$\Big\|\sum_{k=0}^{t-1} \mathbf{R}(\theta)^k c\Big\| \;\le\; \frac{\|c\|}{\sin(\theta/2)} \quad \text{for all } t.$$
+
+At the golden angle $\theta = 137.5^\circ$ the bound is about $1.07\,\|c\|$: after 64 loops the total displacement is about
+one step's worth. Torque turns linear drift ("marathon") into bounded circulation ("storage ring").
+
+**Condition.** The rotation must not move the state across decision boundaries (the failure mode of the 28.6% rotation
+ablation). So torque is applied only in directions that do not affect the readout, i.e. outside the decision subspace.
+Inside the decision subspace, updates are left unchanged (or lightly braked).
+
+**Predictions.**
+
+| Prediction | Expected observation if true |
+| :--- | :--- |
+| Torque cures drift | Norm stops growing at $T=64$; accuracy stays close to its $T=6$ level |
+| Readout directions must be excluded | Rotating all dimensions loses accuracy; rotating only non-readout dimensions does not |
+| Golden angle is most stable | $\theta = 137.5^\circ$ beats rational angles such as 90° and 120° |
+| No training needed | Applying torque only at inference already helps |
+
+**Planned test** (v2 graph task, about 20–30 minutes on CPU, criteria to be fixed before running):
+1. Train an untreated looped model; apply torque **only at inference**; check whether $T=64$ accuracy recovers from about 67%.
+2. Sweep $\theta \in \{0^\circ, 90^\circ, 120^\circ, 137.5^\circ, 144^\circ\}$ to test the golden-angle prediction.
+3. Compare rotating all dimensions vs. only dimensions outside the decision subspace.
+4. 3 seeds, compared against the strongest v2 baseline (step decay, 98.5%).
+
 ## References
 
 - Courant, E. D., & Snyder, H. S. (1958). Theory of the alternating-gradient synchrotron. *Annals of Physics*, 3(1).
