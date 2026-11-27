@@ -252,6 +252,47 @@ three subspace modes (`all_dims`, `null_only` via SVD of `head.weight`, and `nul
   cancels linear drift in a trained Transformer without dissipation or retraining), not yet a practical advantage over stopping
   without a state-triggered capture criterion.
 
+## 12. Automatic Capture trigger + Torque vs. Halt (v2 & v3 pre-registered results)
+
+To remove the need to know $T_{\text{train}}$ in advance, we tested a parameter-free, time-agnostic, **per-token Capture
+trigger** based on **low brittleness** (consecutive direction lock $\cos(u^{(t)}, u^{(t-1)}) > \tau_{\cos}$ for $K$ steps)
+and optionally **high sharpness** (readout max probability $p_{\max} > \tau_p$). Pre-registered in
+[`PREREG_capture.md`](PREREG_capture.md) (commit `05e00f4`) and run via [`run_capture_torque.py`](run_capture_torque.py)
+on identical untreated baseline checkpoints (zero retraining; 3-point grid selected on validation seed 0, tested once on
+seeds `42, 123, 777`).
+
+Crucially, we included **`capture_both_halt`** (exact same Capture trigger, but setting $v^{(t)} = 0$ instead of applying
+$137.5^\circ$ torque) to separate the effect of the Capture trigger from the effect of torque itself.
+
+### Results (inference-only on untreated baselines, 3 test seeds)
+
+| Method (inference-only) | v2 Clean @ 64 | v2 Norm @ 64 | v3 Score (mean ± std) | v3 $n=12$ @ 96 | v3 $n=24$ @ 96 | v3 $n=32$ @ 96 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Baseline (untreated) | 66.9% ± 1.0% | 760.0 | 0.232 ± 0.098 | 15.2% | 5.2% | 0.5% |
+| Capture (drift only) + $137.5^\circ$ Torque | **95.6% ± 0.6%** | 70.3 | 0.308 ± 0.059 | 28.5% | 10.4% | 2.2% |
+| Capture (drift + sharp) + $137.5^\circ$ Torque | 91.5% ± 0.2% | 78.0 | 0.283 ± 0.059 | 25.0% | 8.5% | 1.9% |
+| **Capture (drift + sharp) + Halt ($v=0$)** | **100.0% ± 0.0%** | **25.2** | **0.538 ± 0.022** | **94.5%** | **51.4%** | **13.9%** |
+
+![Automatic Capture + Torque vs Halt](fig_capture_torque.png)
+
+### Pre-registered verdict (K1–K3)
+
+- **K1 (v2 automatic cure without knowing $t=6$): passed.** Pure latent direction-lock Capture + $137.5^\circ$ torque
+  lifts $T=64$ clean accuracy from 66.9% to **95.6% ± 0.6%** (+28.7 pts, norm $760 \to 70.3$) with zero knowledge of $T_{\text{train}}$.
+- **K2 (v3 automatic cure for Torque): failed.** Both Torque variants improved v3 mean score (0.308 / 0.283 vs. 0.232),
+  but did not clear the $2\sigma$ threshold ($0.196$).
+- **K3 (Torque vs. Halt ablation): Halt wins decisively on both tasks.**
+  Using the **exact same per-token Capture trigger**, simply halting ($v=0$) achieves **100.0% ± 0.0%** on v2 and
+  **0.538 ± 0.022** on v3 (+0.306 over baseline, $>3\sigma$, taking $n=12$ @ 96 from 15.2% to **94.5%** and $n=24$ @ 96
+  from 5.2% to **51.4%**) — all **zero-shot at inference time without retraining**.
+- **Why Halt beats Torque here:** once a token is captured, rotating its update injects rotating perturbations into
+  neighboring tokens via attention, whereas halting leaves a clean, settled representation for downstream neighbors to read.
+- **Limitation under heavy step noise ($\sigma=1.5$):** on noisy v2, random step noise kept $\cos(u^{(t)}, u^{(t-1)})$
+  below threshold so Capture did not fire (`cap = 0.00`), falling back safely to baseline (44.4%).
+
+**Main takeaway:** The genuinely valuable discovery from the Storage-Ring line of work is the **per-token, parameter-free
+Capture criterion** (low brittleness / direction lock + readout sharpness). Once Capture fires, **halting beats torque**.
+
 ## References
 
 - Courant, E. D., & Snyder, H. S. (1958). Theory of the alternating-gradient synchrotron. *Annals of Physics*, 3(1).
