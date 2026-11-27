@@ -194,38 +194,63 @@ between them. Hard limits come from stability arguments; recommended values must
 4. **Middle layers.** States inside the loop are not guaranteed to live in the output geometry; the scaffold is best placed near the loop output.
 5. **Late insight.** The Transfer phase allows changing answers, but when a switch should fire is undefined so far.
 
-## 11. Torque as a cure for drift (hypothesis, planned test)
+## 11. Torque as a cure for drift (pre-registered test results)
 
-**Observation to fix.** Trained with 6 loops and tested with 64, the untreated loop drops from 100% to about 67% accuracy,
-and the hidden-state norm grows roughly linearly (about 60 at $T=6$, about 760 at $T=64$). The block pushes in nearly the
+**Observation to fix.** Trained with 6 loops and tested with 64, the untreated loop drops from 100% to 66.9% accuracy,
+and the hidden-state norm grows roughly linearly (about 57 at $T=6$, 760 at $T=64$). The block pushes in nearly the
 same direction every step, so displacement grows like $t\,\|c\|$.
 
-**Idea.** Rotate each step's push by an angle $\theta$ before adding it. A constant push $c$ rotated by $\theta$ per step and
-summed stays bounded:
+**Idea.** Rotate each step's push $u^{(t)}$ by a cumulative angle $k\theta$ before adding it to $h^{(t)}$. A constant push $c$
+rotated by $\theta$ per step and summed stays bounded:
 
-$$\Big\|\sum_{k=0}^{t-1} \mathbf{R}(\theta)^k c\Big\| \;\le\; \frac{\|c\|}{\sin(\theta/2)} \quad \text{for all } t.$$
+$$\Big\|\sum_{k=0}^{t-1} \mathbf{R}(k\theta)\, c\Big\| \;\le\; \frac{\|c\|}{\sin(\theta/2)} \quad \text{for all } t.$$
 
-At the golden angle $\theta = 137.5^\circ$ the bound is about $1.07\,\|c\|$: after 64 loops the total displacement is about
-one step's worth. Torque turns linear drift ("marathon") into bounded circulation ("storage ring").
+At the golden angle $\theta = 137.5^\circ$ the bound is about $1.07\,\|c\|$. Torque turns linear drift ("marathon") into
+bounded circulation ("storage ring") without shrinking step norm ($\|v^{(t)}\| = \|u^{(t)}\|$).
 
-**Condition.** The rotation must not move the state across decision boundaries (the failure mode of the 28.6% rotation
-ablation). So torque is applied only in directions that do not affect the readout, i.e. outside the decision subspace.
-Inside the decision subspace, updates are left unchanged (or lightly braked).
+**Experimental setup.** Pre-registered in [`PREREG_torque.md`](PREREG_torque.md) (commit `f556c34`) and run via
+[`run_torque.py`](run_torque.py). Three untreated v2 baseline models (seeds `42, 123, 777`) were trained with $T\in[4,6]$;
+torque was applied **only at inference** across angles $\{0^\circ, 90^\circ, 120^\circ, 137.5^\circ, 144^\circ\}$,
+three subspace modes (`all_dims`, `null_only` via SVD of `head.weight`, and `null_rot_dec_zero`), and two onsets
+(`from_t0` vs. `after_t6`).
 
-**Predictions.**
+### Results (3 seeds, $T=64$)
 
-| Prediction | Expected observation if true |
-| :--- | :--- |
-| Torque cures drift | Norm stops growing at $T=64$; accuracy stays close to its $T=6$ level |
-| Readout directions must be excluded | Rotating all dimensions loses accuracy; rotating only non-readout dimensions does not |
-| Golden angle is most stable | $\theta = 137.5^\circ$ beats rational angles such as 90° and 120° |
-| No training needed | Applying torque only at inference already helps |
+| Onset | Subspace | Angle $\theta$ | Clean Acc @ $T=64$ | Noisy Acc @ $T=64$ ($\sigma=1.5$) | Norm @ 64 | Eff. Rank @ 64 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| – | Baseline (untreated) | $0^\circ$ | 66.9% ± 1.0% | 44.4% ± 0.9% | 760.0 | 4.67 |
+| `from_t0` | `all_dims` | $137.5^\circ$ | 4.7% ± 0.7% | 5.6% ± 0.3% | 28.6 | 11.72 |
+| `from_t0` | `null_only` | $137.5^\circ$ | 61.2% ± 2.2% | 33.5% ± 1.7% | 653.1 | 5.05 |
+| `after_t6` | `null_only` | $137.5^\circ$ | 72.4% ± 1.3% | 45.9% ± 1.6% | 655.3 | 4.38 |
+| `after_t6` | `all_dims` | $90^\circ$ | **100.0% ± 0.0%** | 36.7% ± 0.4% | 65.6 | 6.57 |
+| `after_t6` | `all_dims` | $120^\circ$ | **100.0% ± 0.0%** | 38.5% ± 0.5% | 66.4 | 6.56 |
+| `after_t6` | `all_dims` | **$137.5^\circ$** | **100.0% ± 0.0%** | **39.7% ± 0.6%** | **67.5** | **6.51** |
+| `after_t6` | `all_dims` | $144^\circ$ | **100.0% ± 0.0%** | 38.9% ± 0.8% | 66.2 | 6.56 |
 
-**Planned test** (v2 graph task, about 20–30 minutes on CPU, criteria to be fixed before running):
-1. Train an untreated looped model; apply torque **only at inference**; check whether $T=64$ accuracy recovers from about 67%.
-2. Sweep $\theta \in \{0^\circ, 90^\circ, 120^\circ, 137.5^\circ, 144^\circ\}$ to test the golden-angle prediction.
-3. Compare rotating all dimensions vs. only dimensions outside the decision subspace.
-4. 3 seeds, compared against the strongest v2 baseline (step decay, 98.5%).
+![Torque test results](fig_torque.png)
+
+### Pre-registered verdict & honest caveats
+
+- **T1 (Torque cures drift without retraining): passed for `after_t6`, failed for `from_t0`.**
+  When switched on after the compute phase (`after_t6`, `all_dims`), inference-only torque holds clean accuracy at
+  **100.0% ± 0.0%** through $T=64$ (+33.1 pts over baseline) and locks hidden-state norm to a flat sawtooth around **67.5**
+  (11.3× lower than baseline's 760.0) without shrinking step norm. However, applying torque from $t=0$ destroys computation
+  (`all_dims`: 4.7%; `null_only`: 61.2%).
+- **T2 (Excluding readout subspace beats rotating all dims): depends on phase.**
+  During computation (`from_t0`), excluding the readout subspace is essential (61.2% vs. 4.7%). After computation (`after_t6`),
+  the opposite holds: `all_dims` (100.0%, norm 67.5) decisively beats `null_only` (72.4%, norm 655.3), because the linear
+  drift lives largely inside the 16D readout subspace itself.
+- **T3 (Golden angle $137.5^\circ$ beats low-order rationals $90^\circ, 120^\circ$): confirmed under noise, ceiling on clean.**
+  On clean graphs, all four angles achieve 100.0%. Under step noise ($\sigma=1.5$, `after_t6`, `all_dims`), $137.5^\circ$
+  (39.7% ± 0.6%) beats $90^\circ$ (36.7% ± 0.4%, +3.0 pts $> 2\sigma$) and edges out $120^\circ$ (38.5% ± 0.5%, +1.2 pts $= 2\sigma$).
+  *Caveat:* under continuous isotropic noise, all `all_dims` torque angles still fall below the untreated baseline (44.4%) by $T=64$,
+  because rotating random noise does not cancel diffusive random walk ($\propto \sqrt{t}$), and smaller state norm makes a fixed
+  random walk cause larger angular perturbation.
+- **T4 (Practical caveat vs. early stopping / `step_decay`):**
+  Because `after_t6` requires knowing when the compute phase ends ($t=6$), simply halting at $t=6$ would also achieve 100.0%
+  clean accuracy on this fixed-depth task. Thus this experiment proves the **physical mechanism** (pure norm-preserving torque
+  cancels linear drift in a trained Transformer without dissipation or retraining), not yet a practical advantage over stopping
+  without a state-triggered capture criterion.
 
 ## References
 
