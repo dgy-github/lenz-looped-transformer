@@ -96,7 +96,7 @@ def train_v2_combo(mode: str, seed: int) -> V2Model:
     return model
 
 
-def train_v3_combo(mode: str, seed: int) -> V3Model:
+def train_v3_combo(mode: str, seed: int, *, readout_only=False, progress=None) -> V3Model:
     set_seed(seed)
     use_lenz = mode == "lenz_jepa_fp_noisy"
     model = V3Model("lenz_radial" if use_lenz else "baseline", V3_LENZ_HP if use_lenz else None)
@@ -105,7 +105,7 @@ def train_v3_combo(mode: str, seed: int) -> V3Model:
 
     lo, hi = V3_T_TRAIN
     model.train()
-    for _ in range(V3_STEPS):
+    for step in range(V3_STEPS):
         xb, yb = make_v3_batch(V3_BATCH, V3_N_TRAIN)
         T = int(np.random.randint(lo, hi + 1))
         x = model.pre(model.emb(xb))
@@ -119,13 +119,20 @@ def train_v3_combo(mode: str, seed: int) -> V3Model:
         z_T = model.cn(h)
         ce_main = F.cross_entropy(model.head(z_T).reshape(-1, 2), yb.reshape(-1))
         z_target = z_T.detach()
+        if readout_only:
+            # Orthonormal rows span both logits. No JEPA gradients into the head.
+            basis = torch.linalg.svd(model.head.weight.detach(), full_matrices=False).Vh
 
         mse_sum = 0.0
         for _k in range(K_EXTRA):
             u = model.core(h, x) + torch.randn_like(h) * NOISE_TRAIN_STD
             v = radial_v3(u, h, x, V3_LENZ_HP) if use_lenz else u
             h = h + v
-            mse_sum = mse_sum + F.mse_loss(model.cn(h), z_target)
+            z = model.cn(h)
+            if readout_only:
+                mse_sum = mse_sum + F.linear(z - z_target, basis).square().mean()
+            else:
+                mse_sum = mse_sum + F.mse_loss(z, z_target)
 
         loss = ce_main + LAM * mse_sum / K_EXTRA
         opt.zero_grad()
@@ -133,6 +140,8 @@ def train_v3_combo(mode: str, seed: int) -> V3Model:
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         sched.step()
+        if progress and (step == 9 or (step + 1) % 250 == 0):
+            progress(step + 1, ce_main.item(), (mse_sum / K_EXTRA).item())
 
     model.eval()
     return model
