@@ -1,0 +1,3020 @@
+[
+  {
+    "model": {
+      "seed": 42,
+      "method": "hold_plus_migration",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "a0b3ae28c0127091e9531ad5984898c16a2f5e64d2d20fdb5ba03649512ceae9",
+      "path": "v3_ckpts/selective_b/hold_plus_migration_42.pt"
+    },
+    "halt": false,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 8,
+      "paired": 0,
+      "hold32": 0.0234375,
+      "hold96": 0.005859375,
+      "decay": 0.017578125,
+      "fresh": 0.0,
+      "switch": 0.015625,
+      "switch64": 0.017578125,
+      "conditional": 0.0,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 15,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 8,
+        "reached": 0,
+        "median": 65
+      },
+      "damage": 0.4321466386318207,
+      "capture32": 0.0,
+      "pulses": [
+        0.0078125,
+        0.0078125,
+        0.009765625,
+        0.013671875,
+        0.015625,
+        0.015625
+      ],
+      "forward_threshold": null,
+      "reverse_n": 7,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 7,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null,
+      "recovery": {
+        "0.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 8,
+            "reached": 0,
+            "median": 65
+          },
+          "norm": 262.6918029785156,
+          "relative": 0.0
+        },
+        "0.1": {
+          "rate": 0.0,
+          "latency": {
+            "n": 8,
+            "reached": 0,
+            "median": 65
+          },
+          "norm": 263.65093994140625,
+          "relative": 0.009316756390035152
+        },
+        "0.3": {
+          "rate": 0.0,
+          "latency": {
+            "n": 8,
+            "reached": 0,
+            "median": 65
+          },
+          "norm": 261.31207275390625,
+          "relative": 0.027950266376137733
+        },
+        "1.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 8,
+            "reached": 0,
+            "median": 65
+          },
+          "norm": 264.3412780761719,
+          "relative": 0.09316755831241608
+        },
+        "2.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 8,
+            "reached": 0,
+            "median": 65
+          },
+          "norm": 264.0812072753906,
+          "relative": 0.18633511662483215
+        },
+        "3.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 8,
+            "reached": 0,
+            "median": 65
+          },
+          "norm": 262.9446105957031,
+          "relative": 0.27950266003608704
+        },
+        "5.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 8,
+            "reached": 0,
+            "median": 65
+          },
+          "norm": 266.835205078125,
+          "relative": 0.4658378064632416
+        }
+      },
+      "plateau": false,
+      "relative_update": 0.05696139484643936,
+      "frozen_jacobian": 0.0,
+      "raw_sv": [
+        5.029845237731934,
+        3.5140764713287354,
+        3.9447388648986816,
+        4.07634973526001,
+        4.429476261138916,
+        4.605289459228516,
+        4.495741367340088,
+        4.569957733154297
+      ],
+      "projected_sv": [
+        5.009045600891113,
+        3.500049352645874,
+        3.9312801361083984,
+        4.069448947906494,
+        4.408918380737305,
+        4.586526870727539,
+        4.489566326141357,
+        4.629456996917725
+      ]
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.00390625,
+      "hold96": 0.005859375,
+      "decay": -0.001953125,
+      "fresh": 0.001953125,
+      "switch": 0.001953125,
+      "switch64": 0.00390625,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 3,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.4312802851200104,
+      "capture32": 0.0,
+      "pulses": [
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.00390625,
+        0.001953125,
+        0.001953125
+      ],
+      "forward_threshold": null,
+      "reverse_n": 1,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 1,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 42,
+      "method": "hold_plus_migration",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "a0b3ae28c0127091e9531ad5984898c16a2f5e64d2d20fdb5ba03649512ceae9",
+      "path": "v3_ckpts/selective_b/hold_plus_migration_42.pt"
+    },
+    "halt": true,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 7,
+      "paired": 0,
+      "hold32": 0.021484375,
+      "hold96": 0.005859375,
+      "decay": 0.015625,
+      "fresh": 0.009765625,
+      "switch": 0.01953125,
+      "switch64": 0.021484375,
+      "conditional": 0.1428571492433548,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 19,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 7,
+        "reached": 1,
+        "median": 65
+      },
+      "damage": 0.06666667014360428,
+      "capture32": 0.44775390625,
+      "pulses": [
+        0.009765625,
+        0.009765625,
+        0.005859375,
+        0.009765625,
+        0.009765625,
+        0.01953125
+      ],
+      "forward_threshold": null,
+      "reverse_n": 9,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 9,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null,
+      "recovery": {
+        "0.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 7,
+            "reached": 1,
+            "median": 65
+          },
+          "norm": 104.61936950683594,
+          "relative": 0.0
+        },
+        "0.1": {
+          "rate": 0.0,
+          "latency": {
+            "n": 7,
+            "reached": 1,
+            "median": 65
+          },
+          "norm": 105.94007873535156,
+          "relative": 0.011157779023051262
+        },
+        "0.3": {
+          "rate": 0.0,
+          "latency": {
+            "n": 7,
+            "reached": 1,
+            "median": 65
+          },
+          "norm": 106.49794006347656,
+          "relative": 0.033473335206508636
+        },
+        "1.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 7,
+            "reached": 1,
+            "median": 65
+          },
+          "norm": 104.66248321533203,
+          "relative": 0.11157779395580292
+        },
+        "2.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 7,
+            "reached": 1,
+            "median": 65
+          },
+          "norm": 108.89985656738281,
+          "relative": 0.22315558791160583
+        },
+        "3.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 7,
+            "reached": 1,
+            "median": 65
+          },
+          "norm": 110.72611236572266,
+          "relative": 0.33473333716392517
+        },
+        "5.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 7,
+            "reached": 1,
+            "median": 65
+          },
+          "norm": 115.62387084960938,
+          "relative": 0.557888925075531
+        }
+      },
+      "plateau": false,
+      "relative_update": 0.04975181072950363,
+      "frozen_jacobian": 0.5297619104385376,
+      "raw_sv": [
+        2.5782604217529297,
+        2.7468600273132324,
+        2.730006217956543,
+        3.7280712127685547,
+        2.6893343925476074,
+        3.507868766784668,
+        2.811448335647583
+      ],
+      "projected_sv": [
+        2.573176145553589,
+        2.7541985511779785,
+        2.726823568344116,
+        3.7247254848480225,
+        2.6863627433776855,
+        3.5058929920196533,
+        2.808450698852539
+      ]
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.00390625,
+      "hold96": 0.00390625,
+      "decay": 0.0,
+      "fresh": 0.00390625,
+      "switch": 0.001953125,
+      "switch64": 0.00390625,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 2,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.11410640180110931,
+      "capture32": 0.3385009765625,
+      "pulses": [
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125
+      ],
+      "forward_threshold": null,
+      "reverse_n": 1,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 1,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 42,
+      "method": "migration_only",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "93a1e1bcd8f626fe6a5902e9468a8544661d8214bb65019253d161b1066b18e8",
+      "path": "v3_ckpts/selective_b/migration_only_42.pt"
+    },
+    "halt": false,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 24,
+      "paired": 14,
+      "hold32": 0.048828125,
+      "hold96": 0.56640625,
+      "decay": -0.517578125,
+      "fresh": 0.578125,
+      "switch": 0.5234375,
+      "switch64": 0.48046875,
+      "conditional": 0.625,
+      "paired_success": 11,
+      "latency": {
+        "n": 512,
+        "reached": 328,
+        "median": 33
+      },
+      "conditional_latency": {
+        "n": 24,
+        "reached": 17,
+        "median": 25
+      },
+      "damage": 0.08473168313503265,
+      "capture32": 0.0,
+      "pulses": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0078125,
+        0.5234375
+      ],
+      "forward_threshold": "permanent",
+      "reverse_n": 262,
+      "reverse": [
+        0.003816793905571103,
+        0.003816793905571103,
+        0.003816793905571103,
+        0.003816793905571103,
+        0.007633587811142206,
+        0.1335877925157547
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 262,
+        "reached": 41,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null,
+      "recovery": {
+        "0.0": {
+          "rate": 0.5416666865348816,
+          "latency": {
+            "n": 24,
+            "reached": 19,
+            "median": 1
+          },
+          "norm": 86.46502685546875,
+          "relative": 0.0
+        },
+        "0.1": {
+          "rate": 0.5416666865348816,
+          "latency": {
+            "n": 24,
+            "reached": 19,
+            "median": 3
+          },
+          "norm": 86.4598388671875,
+          "relative": 0.01627223752439022
+        },
+        "0.3": {
+          "rate": 0.5416666865348816,
+          "latency": {
+            "n": 24,
+            "reached": 19,
+            "median": 6
+          },
+          "norm": 86.42406463623047,
+          "relative": 0.04881671071052551
+        },
+        "1.0": {
+          "rate": 0.5416666865348816,
+          "latency": {
+            "n": 24,
+            "reached": 18,
+            "median": 19
+          },
+          "norm": 86.11163330078125,
+          "relative": 0.1627223640680313
+        },
+        "2.0": {
+          "rate": 0.5,
+          "latency": {
+            "n": 24,
+            "reached": 17,
+            "median": 23
+          },
+          "norm": 85.33441925048828,
+          "relative": 0.3254447281360626
+        },
+        "3.0": {
+          "rate": 0.4166666567325592,
+          "latency": {
+            "n": 24,
+            "reached": 15,
+            "median": 29
+          },
+          "norm": 84.11840057373047,
+          "relative": 0.4881671369075775
+        },
+        "5.0": {
+          "rate": 0.4583333432674408,
+          "latency": {
+            "n": 24,
+            "reached": 11,
+            "median": 65
+          },
+          "norm": 81.44102478027344,
+          "relative": 0.8136118054389954
+        }
+      },
+      "plateau": false,
+      "relative_update": 0.039601027965545654,
+      "frozen_jacobian": 0.0,
+      "raw_sv": [
+        2.53361177444458,
+        2.9101672172546387,
+        3.3142335414886475,
+        2.0690219402313232,
+        3.3305611610412598,
+        2.2478208541870117,
+        2.3106703758239746,
+        3.5347509384155273,
+        2.517900228500366,
+        3.0694739818573,
+        2.90462327003479,
+        2.765462875366211,
+        2.4521467685699463,
+        2.839139938354492,
+        2.6563920974731445,
+        2.603654623031616
+      ],
+      "projected_sv": [
+        2.5334508419036865,
+        2.90920090675354,
+        3.314070463180542,
+        2.0687785148620605,
+        3.331021547317505,
+        2.230644941329956,
+        2.379655599594116,
+        3.5402395725250244,
+        2.518446445465088,
+        3.0693793296813965,
+        2.9044764041900635,
+        2.7588541507720947,
+        2.5293009281158447,
+        2.8391661643981934,
+        2.6529603004455566,
+        2.6035635471343994
+      ]
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 2,
+      "paired": 1,
+      "hold32": 0.009765625,
+      "hold96": 0.333984375,
+      "decay": -0.32421875,
+      "fresh": 0.333984375,
+      "switch": 0.330078125,
+      "switch64": 0.0078125,
+      "conditional": 1.0,
+      "paired_success": 1,
+      "latency": {
+        "n": 512,
+        "reached": 131,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 2,
+        "reached": 1,
+        "median": 54
+      },
+      "damage": 0.06887754797935486,
+      "capture32": 0.0,
+      "pulses": [
+        0.0,
+        0.0,
+        0.0,
+        0.005859375,
+        0.0078125,
+        0.330078125
+      ],
+      "forward_threshold": null,
+      "reverse_n": 122,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.18852458894252777
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 122,
+        "reached": 22,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 42,
+      "method": "migration_only",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "93a1e1bcd8f626fe6a5902e9468a8544661d8214bb65019253d161b1066b18e8",
+      "path": "v3_ckpts/selective_b/migration_only_42.pt"
+    },
+    "halt": true,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 25,
+      "paired": 11,
+      "hold32": 0.05078125,
+      "hold96": 0.3359375,
+      "decay": -0.28515625,
+      "fresh": 0.337890625,
+      "switch": 0.3359375,
+      "switch64": 0.353515625,
+      "conditional": 0.4399999976158142,
+      "paired_success": 8,
+      "latency": {
+        "n": 512,
+        "reached": 198,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 25,
+        "reached": 12,
+        "median": 65
+      },
+      "damage": 0.0046527087688446045,
+      "capture32": 0.4141438901424408,
+      "pulses": [
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.005859375,
+        0.11328125,
+        0.3359375
+      ],
+      "forward_threshold": null,
+      "reverse_n": 171,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.017543859779834747
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 171,
+        "reached": 3,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null,
+      "recovery": {
+        "0.0": {
+          "rate": 0.5199999809265137,
+          "latency": {
+            "n": 25,
+            "reached": 18,
+            "median": 1
+          },
+          "norm": 52.84413146972656,
+          "relative": 0.0
+        },
+        "0.1": {
+          "rate": 0.4000000059604645,
+          "latency": {
+            "n": 25,
+            "reached": 17,
+            "median": 3
+          },
+          "norm": 52.808494567871094,
+          "relative": 0.019063832238316536
+        },
+        "0.3": {
+          "rate": 0.47999998927116394,
+          "latency": {
+            "n": 25,
+            "reached": 16,
+            "median": 13
+          },
+          "norm": 52.892189025878906,
+          "relative": 0.05719149485230446
+        },
+        "1.0": {
+          "rate": 0.47999998927116394,
+          "latency": {
+            "n": 25,
+            "reached": 16,
+            "median": 17
+          },
+          "norm": 53.09925079345703,
+          "relative": 0.19063831865787506
+        },
+        "2.0": {
+          "rate": 0.4399999976158142,
+          "latency": {
+            "n": 25,
+            "reached": 13,
+            "median": 33
+          },
+          "norm": 55.40836715698242,
+          "relative": 0.3812766373157501
+        },
+        "3.0": {
+          "rate": 0.4399999976158142,
+          "latency": {
+            "n": 25,
+            "reached": 13,
+            "median": 53
+          },
+          "norm": 57.73811721801758,
+          "relative": 0.5719149708747864
+        },
+        "5.0": {
+          "rate": 0.2800000011920929,
+          "latency": {
+            "n": 25,
+            "reached": 10,
+            "median": 65
+          },
+          "norm": 62.45509719848633,
+          "relative": 0.9531915783882141
+        }
+      },
+      "plateau": false,
+      "relative_update": 0.03328034281730652,
+      "frozen_jacobian": 0.4322916567325592,
+      "raw_sv": [
+        2.0493874549865723,
+        2.583195447921753,
+        2.4133238792419434,
+        2.105123281478882,
+        2.6795272827148438,
+        2.2725155353546143,
+        2.8483545780181885,
+        3.351287364959717,
+        2.675740957260132,
+        2.0898947715759277,
+        2.129581928253174,
+        2.761004686355591,
+        2.5311763286590576,
+        2.4002585411071777,
+        2.775642156600952,
+        2.3022782802581787
+      ],
+      "projected_sv": [
+        2.0484232902526855,
+        2.5831527709960938,
+        2.4107890129089355,
+        2.104853630065918,
+        2.6771254539489746,
+        2.2819998264312744,
+        2.847848415374756,
+        3.350461959838867,
+        2.669868230819702,
+        2.085283041000366,
+        2.1267178058624268,
+        2.738036870956421,
+        2.5315968990325928,
+        2.399806261062622,
+        2.7805395126342773,
+        2.3031156063079834
+      ]
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 2,
+      "paired": 0,
+      "hold32": 0.009765625,
+      "hold96": 0.078125,
+      "decay": -0.068359375,
+      "fresh": 0.044921875,
+      "switch": 0.06640625,
+      "switch64": 0.001953125,
+      "conditional": 0.5,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 37,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 2,
+        "reached": 0,
+        "median": 65
+      },
+      "damage": 0.015860214829444885,
+      "capture32": 0.30889892578125,
+      "pulses": [
+        0.0,
+        0.0,
+        0.00390625,
+        0.0078125,
+        0.02734375,
+        0.06640625
+      ],
+      "forward_threshold": null,
+      "reverse_n": 30,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 30,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 42,
+      "method": "ce_migration",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "3f00f1cc94a7e96ac11ecd33589fd6bc61feab4ccf98d5f30ddc4fb4a4473ec1",
+      "path": "v3_ckpts/selective_b/ce_migration_42.pt"
+    },
+    "halt": false,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.01171875,
+      "hold96": 0.00390625,
+      "decay": 0.0078125,
+      "fresh": 0.001953125,
+      "switch": 0.001953125,
+      "switch64": 0.001953125,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 5,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.2817540466785431,
+      "capture32": 0.0,
+      "pulses": [
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125
+      ],
+      "forward_threshold": null,
+      "reverse_n": 1,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 1,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.009765625,
+      "hold96": 0.00390625,
+      "decay": 0.005859375,
+      "fresh": 0.001953125,
+      "switch": 0.001953125,
+      "switch64": 0.001953125,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 3,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.26967179775238037,
+      "capture32": 0.0,
+      "pulses": [
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125
+      ],
+      "forward_threshold": null,
+      "reverse_n": 1,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 1,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 42,
+      "method": "ce_migration",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "3f00f1cc94a7e96ac11ecd33589fd6bc61feab4ccf98d5f30ddc4fb4a4473ec1",
+      "path": "v3_ckpts/selective_b/ce_migration_42.pt"
+    },
+    "halt": true,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.01171875,
+      "hold96": 0.00390625,
+      "decay": 0.0078125,
+      "fresh": 0.001953125,
+      "switch": 0.001953125,
+      "switch64": 0.001953125,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 5,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.18809883296489716,
+      "capture32": 0.10400390625,
+      "pulses": [
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125
+      ],
+      "forward_threshold": null,
+      "reverse_n": 1,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 1,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.009765625,
+      "hold96": 0.00390625,
+      "decay": 0.005859375,
+      "fresh": 0.001953125,
+      "switch": 0.001953125,
+      "switch64": 0.001953125,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 3,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.20870424807071686,
+      "capture32": 0.0753173828125,
+      "pulses": [
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125
+      ],
+      "forward_threshold": null,
+      "reverse_n": 1,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 1,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 123,
+      "method": "hold_plus_migration",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "439958a578acb02cb897f7311b71b541800849ee1339cea8a4ea2ca312ae7e6d",
+      "path": "v3_ckpts/selective_b/hold_plus_migration_123.pt"
+    },
+    "halt": false,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.005859375,
+      "hold96": 0.00390625,
+      "decay": 0.001953125,
+      "fresh": 0.009765625,
+      "switch": 0.00390625,
+      "switch64": 0.005859375,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 8,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.3174091875553131,
+      "capture32": 0.0,
+      "pulses": [
+        0.0078125,
+        0.0078125,
+        0.0078125,
+        0.009765625,
+        0.009765625,
+        0.00390625
+      ],
+      "forward_threshold": null,
+      "reverse_n": 1,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 1,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.005859375,
+      "hold96": 0.005859375,
+      "decay": 0.0,
+      "fresh": 0.005859375,
+      "switch": 0.001953125,
+      "switch64": 0.0,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 3,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.35092893242836,
+      "capture32": 0.0,
+      "pulses": [
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.001953125
+      ],
+      "forward_threshold": null,
+      "reverse_n": 1,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 1,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 123,
+      "method": "hold_plus_migration",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "439958a578acb02cb897f7311b71b541800849ee1339cea8a4ea2ca312ae7e6d",
+      "path": "v3_ckpts/selective_b/hold_plus_migration_123.pt"
+    },
+    "halt": true,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.005859375,
+      "hold96": 0.001953125,
+      "decay": 0.00390625,
+      "fresh": 0.00390625,
+      "switch": 0.005859375,
+      "switch64": 0.0078125,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 9,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.0847398042678833,
+      "capture32": 0.4219563901424408,
+      "pulses": [
+        0.0078125,
+        0.0078125,
+        0.0078125,
+        0.0078125,
+        0.005859375,
+        0.005859375
+      ],
+      "forward_threshold": null,
+      "reverse_n": 2,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 2,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.0078125,
+      "hold96": 0.001953125,
+      "decay": 0.005859375,
+      "fresh": 0.005859375,
+      "switch": 0.001953125,
+      "switch64": 0.0,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 3,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.1349160373210907,
+      "capture32": 0.31884765625,
+      "pulses": [
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.001953125
+      ],
+      "forward_threshold": null,
+      "reverse_n": 1,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 1,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 123,
+      "method": "migration_only",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "63ad1c2eeac08e5881f057e8e4b69f14ca30f2656e8bc3be1a1d16f37321cf13",
+      "path": "v3_ckpts/selective_b/migration_only_123.pt"
+    },
+    "halt": false,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 44,
+      "paired": 19,
+      "hold32": 0.091796875,
+      "hold96": 0.51171875,
+      "decay": -0.419921875,
+      "fresh": 0.51953125,
+      "switch": 0.541015625,
+      "switch64": 0.537109375,
+      "conditional": 0.5454545617103577,
+      "paired_success": 16,
+      "latency": {
+        "n": 512,
+        "reached": 397,
+        "median": 29
+      },
+      "conditional_latency": {
+        "n": 44,
+        "reached": 32,
+        "median": 32
+      },
+      "damage": 0.14492511749267578,
+      "capture32": 0.0,
+      "pulses": [
+        0.021484375,
+        0.017578125,
+        0.015625,
+        0.015625,
+        0.037109375,
+        0.541015625
+      ],
+      "forward_threshold": "permanent",
+      "reverse_n": 264,
+      "reverse": [
+        0.07954545319080353,
+        0.07575757801532745,
+        0.07575757801532745,
+        0.07575757801532745,
+        0.09469696879386902,
+        0.21212121844291687
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 264,
+        "reached": 81,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null,
+      "recovery": {
+        "0.0": {
+          "rate": 0.4545454680919647,
+          "latency": {
+            "n": 44,
+            "reached": 40,
+            "median": 1
+          },
+          "norm": 80.68977355957031,
+          "relative": 0.0
+        },
+        "0.1": {
+          "rate": 0.4318181872367859,
+          "latency": {
+            "n": 44,
+            "reached": 39,
+            "median": 1
+          },
+          "norm": 80.66572570800781,
+          "relative": 0.017237624153494835
+        },
+        "0.3": {
+          "rate": 0.40909090638160706,
+          "latency": {
+            "n": 44,
+            "reached": 40,
+            "median": 3
+          },
+          "norm": 80.5978012084961,
+          "relative": 0.051712874323129654
+        },
+        "1.0": {
+          "rate": 0.3636363744735718,
+          "latency": {
+            "n": 44,
+            "reached": 39,
+            "median": 7
+          },
+          "norm": 79.80463409423828,
+          "relative": 0.17237626016139984
+        },
+        "2.0": {
+          "rate": 0.4545454680919647,
+          "latency": {
+            "n": 44,
+            "reached": 34,
+            "median": 14
+          },
+          "norm": 79.26271057128906,
+          "relative": 0.3447525203227997
+        },
+        "3.0": {
+          "rate": 0.40909090638160706,
+          "latency": {
+            "n": 44,
+            "reached": 32,
+            "median": 18
+          },
+          "norm": 79.26215362548828,
+          "relative": 0.5171287655830383
+        },
+        "5.0": {
+          "rate": 0.34090909361839294,
+          "latency": {
+            "n": 44,
+            "reached": 27,
+            "median": 36
+          },
+          "norm": 76.29178619384766,
+          "relative": 0.8618812561035156
+        }
+      },
+      "plateau": false,
+      "relative_update": 0.0334169827401638,
+      "frozen_jacobian": 0.0,
+      "raw_sv": [
+        4.352236270904541,
+        3.9319205284118652,
+        3.8480887413024902,
+        4.309504985809326,
+        3.133610248565674,
+        2.565812826156616,
+        4.8587212562561035,
+        2.0484344959259033,
+        3.766017198562622,
+        4.09848690032959,
+        3.1246354579925537,
+        4.634984016418457,
+        2.4462368488311768,
+        3.2796695232391357,
+        3.770833969116211,
+        3.7308061122894287
+      ],
+      "projected_sv": [
+        4.352138996124268,
+        3.9316673278808594,
+        3.8477954864501953,
+        4.309392929077148,
+        3.079202175140381,
+        2.4463353157043457,
+        4.861546039581299,
+        2.033552646636963,
+        3.7652461528778076,
+        4.100149154663086,
+        3.1208043098449707,
+        4.634775638580322,
+        2.4275753498077393,
+        3.27357816696167,
+        3.7700655460357666,
+        3.6344892978668213
+      ]
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 3,
+      "paired": 0,
+      "hold32": 0.0234375,
+      "hold96": 0.181640625,
+      "decay": -0.158203125,
+      "fresh": 0.201171875,
+      "switch": 0.24609375,
+      "switch64": 0.087890625,
+      "conditional": 0.0,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 133,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 3,
+        "reached": 0,
+        "median": 65
+      },
+      "damage": 0.1452416181564331,
+      "capture32": 0.0,
+      "pulses": [
+        0.005859375,
+        0.005859375,
+        0.017578125,
+        0.009765625,
+        0.01171875,
+        0.24609375
+      ],
+      "forward_threshold": null,
+      "reverse_n": 92,
+      "reverse": [
+        0.054347824305295944,
+        0.043478261679410934,
+        0.043478261679410934,
+        0.06521739065647125,
+        0.06521739065647125,
+        0.14130434393882751
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 92,
+        "reached": 25,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 123,
+      "method": "migration_only",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "63ad1c2eeac08e5881f057e8e4b69f14ca30f2656e8bc3be1a1d16f37321cf13",
+      "path": "v3_ckpts/selective_b/migration_only_123.pt"
+    },
+    "halt": true,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 42,
+      "paired": 1,
+      "hold32": 0.087890625,
+      "hold96": 0.107421875,
+      "decay": -0.01953125,
+      "fresh": 0.125,
+      "switch": 0.19140625,
+      "switch64": 0.189453125,
+      "conditional": 0.1428571492433548,
+      "paired_success": 1,
+      "latency": {
+        "n": 512,
+        "reached": 137,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 42,
+        "reached": 7,
+        "median": 65
+      },
+      "damage": 0.006163584999740124,
+      "capture32": 0.4000650942325592,
+      "pulses": [
+        0.01171875,
+        0.013671875,
+        0.021484375,
+        0.017578125,
+        0.078125,
+        0.19140625
+      ],
+      "forward_threshold": null,
+      "reverse_n": 96,
+      "reverse": [
+        0.0,
+        0.0,
+        0.010416666977107525,
+        0.010416666977107525,
+        0.0,
+        0.010416666977107525
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 96,
+        "reached": 2,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null,
+      "recovery": {
+        "0.0": {
+          "rate": 0.5714285969734192,
+          "latency": {
+            "n": 42,
+            "reached": 32,
+            "median": 1
+          },
+          "norm": 49.570098876953125,
+          "relative": 0.0
+        },
+        "0.1": {
+          "rate": 0.5952380895614624,
+          "latency": {
+            "n": 42,
+            "reached": 31,
+            "median": 1
+          },
+          "norm": 49.59297561645508,
+          "relative": 0.02020414173603058
+        },
+        "0.3": {
+          "rate": 0.5952380895614624,
+          "latency": {
+            "n": 42,
+            "reached": 31,
+            "median": 4
+          },
+          "norm": 49.54318618774414,
+          "relative": 0.060612428933382034
+        },
+        "1.0": {
+          "rate": 0.5714285969734192,
+          "latency": {
+            "n": 42,
+            "reached": 30,
+            "median": 12
+          },
+          "norm": 49.99966812133789,
+          "relative": 0.20204144716262817
+        },
+        "2.0": {
+          "rate": 0.5714285969734192,
+          "latency": {
+            "n": 42,
+            "reached": 29,
+            "median": 18
+          },
+          "norm": 51.06632995605469,
+          "relative": 0.40408289432525635
+        },
+        "3.0": {
+          "rate": 0.5476190447807312,
+          "latency": {
+            "n": 42,
+            "reached": 26,
+            "median": 25
+          },
+          "norm": 52.71199417114258,
+          "relative": 0.606124222278595
+        },
+        "5.0": {
+          "rate": 0.4761904776096344,
+          "latency": {
+            "n": 42,
+            "reached": 22,
+            "median": 41
+          },
+          "norm": 56.86491394042969,
+          "relative": 1.010207176208496
+        }
+      },
+      "plateau": false,
+      "relative_update": 0.021023981273174286,
+      "frozen_jacobian": 0.40625,
+      "raw_sv": [
+        3.891162872314453,
+        3.98632550239563,
+        3.7814788818359375,
+        4.314350605010986,
+        3.1196656227111816,
+        2.5798728466033936,
+        5.262031078338623,
+        2.0224037170410156,
+        3.768101215362549,
+        3.94207763671875,
+        2.923938035964966,
+        3.7213478088378906,
+        2.6810479164123535,
+        2.2269859313964844,
+        3.8184711933135986,
+        3.669933795928955
+      ],
+      "projected_sv": [
+        3.8910012245178223,
+        3.9859132766723633,
+        3.78090238571167,
+        4.314218044281006,
+        3.1192777156829834,
+        2.576120615005493,
+        5.261797904968262,
+        2.020416021347046,
+        3.7675187587738037,
+        3.941880464553833,
+        2.919271469116211,
+        3.7154972553253174,
+        2.6788582801818848,
+        2.226374864578247,
+        3.8178718090057373,
+        3.669057846069336
+      ]
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 3,
+      "paired": 0,
+      "hold32": 0.0234375,
+      "hold96": 0.029296875,
+      "decay": -0.005859375,
+      "fresh": 0.025390625,
+      "switch": 0.0546875,
+      "switch64": 0.044921875,
+      "conditional": 0.0,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 44,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 3,
+        "reached": 0,
+        "median": 65
+      },
+      "damage": 0.015390846878290176,
+      "capture32": 0.302001953125,
+      "pulses": [
+        0.015625,
+        0.017578125,
+        0.041015625,
+        0.01953125,
+        0.03515625,
+        0.0546875
+      ],
+      "forward_threshold": null,
+      "reverse_n": 28,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 28,
+        "reached": 1,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 123,
+      "method": "ce_migration",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "7e965d75ddffb3c425176cdfef37853a62f4c69f04b568786cbde52901be6044",
+      "path": "v3_ckpts/selective_b/ce_migration_123.pt"
+    },
+    "halt": false,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 23,
+      "paired": 4,
+      "hold32": 0.05859375,
+      "hold96": 0.08984375,
+      "decay": -0.03125,
+      "fresh": 0.09765625,
+      "switch": 0.05859375,
+      "switch64": 0.08203125,
+      "conditional": 0.21739129722118378,
+      "paired_success": 2,
+      "latency": {
+        "n": 512,
+        "reached": 68,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 23,
+        "reached": 6,
+        "median": 65
+      },
+      "damage": 0.1743561178445816,
+      "capture32": 0.0,
+      "pulses": [
+        0.005859375,
+        0.005859375,
+        0.005859375,
+        0.0078125,
+        0.015625,
+        0.05859375
+      ],
+      "forward_threshold": null,
+      "reverse_n": 28,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 28,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null,
+      "recovery": {
+        "0.0": {
+          "rate": 0.17391304671764374,
+          "latency": {
+            "n": 23,
+            "reached": 19,
+            "median": 1
+          },
+          "norm": 763.4495239257812,
+          "relative": 0.0
+        },
+        "0.1": {
+          "rate": 0.17391304671764374,
+          "latency": {
+            "n": 23,
+            "reached": 19,
+            "median": 1
+          },
+          "norm": 761.398193359375,
+          "relative": 0.0039362479001283646
+        },
+        "0.3": {
+          "rate": 0.17391304671764374,
+          "latency": {
+            "n": 23,
+            "reached": 19,
+            "median": 1
+          },
+          "norm": 758.01025390625,
+          "relative": 0.011808743700385094
+        },
+        "1.0": {
+          "rate": 0.1304347813129425,
+          "latency": {
+            "n": 23,
+            "reached": 18,
+            "median": 3
+          },
+          "norm": 749.6875,
+          "relative": 0.039362479001283646
+        },
+        "2.0": {
+          "rate": 0.1304347813129425,
+          "latency": {
+            "n": 23,
+            "reached": 15,
+            "median": 12
+          },
+          "norm": 737.904296875,
+          "relative": 0.07872495800256729
+        },
+        "3.0": {
+          "rate": 0.08695652335882187,
+          "latency": {
+            "n": 23,
+            "reached": 13,
+            "median": 22
+          },
+          "norm": 729.7367553710938,
+          "relative": 0.11808743327856064
+        },
+        "5.0": {
+          "rate": 0.043478261679410934,
+          "latency": {
+            "n": 23,
+            "reached": 6,
+            "median": 65
+          },
+          "norm": 706.482177734375,
+          "relative": 0.19681237637996674
+        }
+      },
+      "plateau": false,
+      "relative_update": 0.06609931588172913,
+      "frozen_jacobian": 0.0,
+      "raw_sv": [
+        9.104802131652832,
+        7.093105792999268,
+        10.742842674255371,
+        7.6799421310424805,
+        10.71872615814209,
+        10.841981887817383,
+        7.251324653625488,
+        7.029609680175781,
+        15.882993698120117,
+        8.777191162109375,
+        14.688319206237793,
+        12.226957321166992,
+        9.922832489013672,
+        7.331650257110596,
+        8.286568641662598,
+        7.573231220245361
+      ],
+      "projected_sv": [
+        9.109872817993164,
+        7.116911888122559,
+        12.20869255065918,
+        6.639848709106445,
+        10.718674659729004,
+        10.881598472595215,
+        7.319049835205078,
+        7.039315223693848,
+        15.882916450500488,
+        8.777173042297363,
+        14.68822956085205,
+        12.258781433105469,
+        9.92209529876709,
+        7.276772499084473,
+        8.286545753479004,
+        7.573204517364502
+      ]
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 2,
+      "paired": 0,
+      "hold32": 0.021484375,
+      "hold96": 0.0078125,
+      "decay": 0.013671875,
+      "fresh": 0.01171875,
+      "switch": 0.01171875,
+      "switch64": 0.0078125,
+      "conditional": 0.0,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 12,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 2,
+        "reached": 0,
+        "median": 65
+      },
+      "damage": 0.194436177611351,
+      "capture32": 0.0,
+      "pulses": [
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.00390625,
+        0.01171875
+      ],
+      "forward_threshold": null,
+      "reverse_n": 6,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 6,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 123,
+      "method": "ce_migration",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "7e965d75ddffb3c425176cdfef37853a62f4c69f04b568786cbde52901be6044",
+      "path": "v3_ckpts/selective_b/ce_migration_123.pt"
+    },
+    "halt": true,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 11,
+      "paired": 0,
+      "hold32": 0.0390625,
+      "hold96": 0.009765625,
+      "decay": 0.029296875,
+      "fresh": 0.017578125,
+      "switch": 0.009765625,
+      "switch64": 0.01171875,
+      "conditional": 0.0,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 15,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 11,
+        "reached": 0,
+        "median": 65
+      },
+      "damage": 0.20465661585330963,
+      "capture32": 0.2101237028837204,
+      "pulses": [
+        0.01171875,
+        0.013671875,
+        0.013671875,
+        0.013671875,
+        0.013671875,
+        0.009765625
+      ],
+      "forward_threshold": null,
+      "reverse_n": 4,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 4,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null,
+      "recovery": {
+        "0.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 11,
+            "reached": 3,
+            "median": 65
+          },
+          "norm": 142.97882080078125,
+          "relative": 0.0
+        },
+        "0.1": {
+          "rate": 0.0,
+          "latency": {
+            "n": 11,
+            "reached": 2,
+            "median": 65
+          },
+          "norm": 142.42120361328125,
+          "relative": 0.00972684845328331
+        },
+        "0.3": {
+          "rate": 0.0,
+          "latency": {
+            "n": 11,
+            "reached": 3,
+            "median": 65
+          },
+          "norm": 143.35586547851562,
+          "relative": 0.02918054349720478
+        },
+        "1.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 11,
+            "reached": 1,
+            "median": 65
+          },
+          "norm": 143.21295166015625,
+          "relative": 0.0972684696316719
+        },
+        "2.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 11,
+            "reached": 1,
+            "median": 65
+          },
+          "norm": 142.75917053222656,
+          "relative": 0.1945369392633438
+        },
+        "3.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 11,
+            "reached": 1,
+            "median": 65
+          },
+          "norm": 144.3794708251953,
+          "relative": 0.2918054163455963
+        },
+        "5.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 11,
+            "reached": 0,
+            "median": 65
+          },
+          "norm": 146.3491973876953,
+          "relative": 0.4863424003124237
+        }
+      },
+      "plateau": false,
+      "relative_update": 0.0415281280875206,
+      "frozen_jacobian": 0.2954545319080353,
+      "raw_sv": [
+        9.872151374816895,
+        9.21487045288086,
+        5.304871082305908,
+        2.4924495220184326,
+        11.113542556762695,
+        7.922825813293457,
+        10.592046737670898,
+        8.155566215515137,
+        8.063334465026855,
+        2.9058315753936768,
+        8.771834373474121
+      ],
+      "projected_sv": [
+        9.871946334838867,
+        9.214838981628418,
+        5.069520950317383,
+        2.492452383041382,
+        11.11352252960205,
+        7.943904876708984,
+        10.410723686218262,
+        8.154974937438965,
+        8.063271522521973,
+        2.8874683380126953,
+        8.762792587280273
+      ]
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 1,
+      "paired": 0,
+      "hold32": 0.021484375,
+      "hold96": 0.00390625,
+      "decay": 0.017578125,
+      "fresh": 0.00390625,
+      "switch": 0.005859375,
+      "switch64": 0.005859375,
+      "conditional": 0.0,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 8,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 1,
+        "reached": 0,
+        "median": 65
+      },
+      "damage": 0.245777428150177,
+      "capture32": 0.15240478515625,
+      "pulses": [
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.005859375,
+        0.005859375
+      ],
+      "forward_threshold": null,
+      "reverse_n": 3,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 3,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 777,
+      "method": "hold_plus_migration",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "226012c489768783c85bc8e71e8ecc5bd431aab21c35fb033f4dc8b83842d46c",
+      "path": "v3_ckpts/selective_b/hold_plus_migration_777.pt"
+    },
+    "halt": false,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.0078125,
+      "hold96": 0.009765625,
+      "decay": -0.001953125,
+      "fresh": 0.001953125,
+      "switch": 0.001953125,
+      "switch64": 0.00390625,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 7,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.3432624042034149,
+      "capture32": 0.0,
+      "pulses": [
+        0.009765625,
+        0.0078125,
+        0.0078125,
+        0.005859375,
+        0.001953125,
+        0.001953125
+      ],
+      "forward_threshold": null,
+      "reverse_n": 0
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.001953125,
+      "hold96": 0.0078125,
+      "decay": -0.005859375,
+      "fresh": 0.001953125,
+      "switch": 0.0,
+      "switch64": 0.005859375,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 6,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.34771278500556946,
+      "capture32": 0.0,
+      "pulses": [
+        0.009765625,
+        0.009765625,
+        0.009765625,
+        0.0078125,
+        0.0078125,
+        0.0
+      ],
+      "forward_threshold": null,
+      "reverse_n": 0
+    }
+  },
+  {
+    "model": {
+      "seed": 777,
+      "method": "hold_plus_migration",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "226012c489768783c85bc8e71e8ecc5bd431aab21c35fb033f4dc8b83842d46c",
+      "path": "v3_ckpts/selective_b/hold_plus_migration_777.pt"
+    },
+    "halt": true,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.0078125,
+      "hold96": 0.013671875,
+      "decay": -0.005859375,
+      "fresh": 0.005859375,
+      "switch": 0.0,
+      "switch64": 0.0078125,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 8,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.06345885992050171,
+      "capture32": 0.408935546875,
+      "pulses": [
+        0.005859375,
+        0.005859375,
+        0.005859375,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forward_threshold": null,
+      "reverse_n": 0
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.001953125,
+      "hold96": 0.005859375,
+      "decay": -0.00390625,
+      "fresh": 0.001953125,
+      "switch": 0.0,
+      "switch64": 0.001953125,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 4,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.0949186384677887,
+      "capture32": 0.30474853515625,
+      "pulses": [
+        0.009765625,
+        0.009765625,
+        0.009765625,
+        0.0078125,
+        0.005859375,
+        0.0
+      ],
+      "forward_threshold": null,
+      "reverse_n": 0
+    }
+  },
+  {
+    "model": {
+      "seed": 777,
+      "method": "migration_only",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "0af1ce7e42d0f2abc619b36d9a7f17b72c21e58153b4b3b939d8967e4a123cfa",
+      "path": "v3_ckpts/selective_b/migration_only_777.pt"
+    },
+    "halt": false,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 6,
+      "paired": 0,
+      "hold32": 0.01953125,
+      "hold96": 0.171875,
+      "decay": -0.15234375,
+      "fresh": 0.1796875,
+      "switch": 0.14453125,
+      "switch64": 0.46875,
+      "conditional": 0.1666666716337204,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 293,
+        "median": 25
+      },
+      "conditional_latency": {
+        "n": 6,
+        "reached": 2,
+        "median": 65
+      },
+      "damage": 0.33571547269821167,
+      "capture32": 0.0,
+      "pulses": [
+        0.044921875,
+        0.046875,
+        0.0390625,
+        0.052734375,
+        0.0625,
+        0.14453125
+      ],
+      "forward_threshold": null,
+      "reverse_n": 69,
+      "reverse": [
+        0.014492753893136978,
+        0.014492753893136978,
+        0.014492753893136978,
+        0.028985507786273956,
+        0.028985507786273956,
+        0.05797101557254791
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 69,
+        "reached": 4,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null,
+      "recovery": {
+        "0.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 6,
+            "reached": 5,
+            "median": 1
+          },
+          "norm": 137.53143310546875,
+          "relative": 0.0
+        },
+        "0.1": {
+          "rate": 0.0,
+          "latency": {
+            "n": 6,
+            "reached": 5,
+            "median": 2
+          },
+          "norm": 137.5845184326172,
+          "relative": 0.013508043251931667
+        },
+        "0.3": {
+          "rate": 0.0,
+          "latency": {
+            "n": 6,
+            "reached": 4,
+            "median": 3
+          },
+          "norm": 137.7044219970703,
+          "relative": 0.04052412882447243
+        },
+        "1.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 6,
+            "reached": 2,
+            "median": 65
+          },
+          "norm": 138.0475311279297,
+          "relative": 0.13508041203022003
+        },
+        "2.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 6,
+            "reached": 2,
+            "median": 65
+          },
+          "norm": 136.7522430419922,
+          "relative": 0.27016082406044006
+        },
+        "3.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 6,
+            "reached": 2,
+            "median": 65
+          },
+          "norm": 134.54803466796875,
+          "relative": 0.4052412509918213
+        },
+        "5.0": {
+          "rate": 0.0,
+          "latency": {
+            "n": 6,
+            "reached": 2,
+            "median": 65
+          },
+          "norm": 131.19482421875,
+          "relative": 0.6754021644592285
+        }
+      },
+      "plateau": false,
+      "relative_update": 0.05463622882962227,
+      "frozen_jacobian": 0.0,
+      "raw_sv": [
+        2.3379626274108887,
+        1.863492727279663,
+        2.6837456226348877,
+        2.465832471847534,
+        3.0290918350219727,
+        3.8715131282806396
+      ],
+      "projected_sv": [
+        2.337115526199341,
+        1.8627898693084717,
+        2.683256149291992,
+        2.4638195037841797,
+        3.028629779815674,
+        3.8700358867645264
+      ]
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.00390625,
+      "hold96": 0.2578125,
+      "decay": -0.25390625,
+      "fresh": 0.259765625,
+      "switch": 0.244140625,
+      "switch64": 0.103515625,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 221,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.3435186445713043,
+      "capture32": 0.0,
+      "pulses": [
+        0.01171875,
+        0.013671875,
+        0.01171875,
+        0.021484375,
+        0.037109375,
+        0.244140625
+      ],
+      "forward_threshold": null,
+      "reverse_n": 115,
+      "reverse": [
+        0.043478261679410934,
+        0.052173912525177,
+        0.03478260710835457,
+        0.043478261679410934,
+        0.043478261679410934,
+        0.008695651777088642
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 115,
+        "reached": 11,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 777,
+      "method": "migration_only",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "0af1ce7e42d0f2abc619b36d9a7f17b72c21e58153b4b3b939d8967e4a123cfa",
+      "path": "v3_ckpts/selective_b/migration_only_777.pt"
+    },
+    "halt": true,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 6,
+      "paired": 2,
+      "hold32": 0.01953125,
+      "hold96": 0.556640625,
+      "decay": -0.537109375,
+      "fresh": 0.556640625,
+      "switch": 0.4375,
+      "switch64": 0.43359375,
+      "conditional": 0.1666666716337204,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 243,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 6,
+        "reached": 2,
+        "median": 65
+      },
+      "damage": 0.003160871798172593,
+      "capture32": 0.4156087338924408,
+      "pulses": [
+        0.005859375,
+        0.0078125,
+        0.009765625,
+        0.02734375,
+        0.20703125,
+        0.4375
+      ],
+      "forward_threshold": null,
+      "reverse_n": 223,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.017937220633029938
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 223,
+        "reached": 6,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null,
+      "recovery": {
+        "0.0": {
+          "rate": 0.6666666865348816,
+          "latency": {
+            "n": 6,
+            "reached": 6,
+            "median": 1
+          },
+          "norm": 53.00468444824219,
+          "relative": 0.0
+        },
+        "0.1": {
+          "rate": 0.6666666865348816,
+          "latency": {
+            "n": 6,
+            "reached": 6,
+            "median": 1
+          },
+          "norm": 53.15034866333008,
+          "relative": 0.018287571147084236
+        },
+        "0.3": {
+          "rate": 0.8333333134651184,
+          "latency": {
+            "n": 6,
+            "reached": 6,
+            "median": 1
+          },
+          "norm": 53.91123580932617,
+          "relative": 0.05486271157860756
+        },
+        "1.0": {
+          "rate": 0.8333333134651184,
+          "latency": {
+            "n": 6,
+            "reached": 5,
+            "median": 6
+          },
+          "norm": 54.37953186035156,
+          "relative": 0.18287570774555206
+        },
+        "2.0": {
+          "rate": 0.6666666865348816,
+          "latency": {
+            "n": 6,
+            "reached": 5,
+            "median": 8
+          },
+          "norm": 55.31999206542969,
+          "relative": 0.3657514154911041
+        },
+        "3.0": {
+          "rate": 0.6666666865348816,
+          "latency": {
+            "n": 6,
+            "reached": 6,
+            "median": 12
+          },
+          "norm": 57.59944534301758,
+          "relative": 0.5486270785331726
+        },
+        "5.0": {
+          "rate": 0.6666666865348816,
+          "latency": {
+            "n": 6,
+            "reached": 5,
+            "median": 18
+          },
+          "norm": 62.79843521118164,
+          "relative": 0.9143784642219543
+        }
+      },
+      "plateau": false,
+      "relative_update": 0.04314872622489929,
+      "frozen_jacobian": 0.4444444477558136,
+      "raw_sv": [
+        1.7054237127304077,
+        1.8649893999099731,
+        3.316439390182495,
+        2.116987705230713,
+        3.366856813430786,
+        3.7676899433135986
+      ],
+      "projected_sv": [
+        1.6909741163253784,
+        1.8634178638458252,
+        3.3159945011138916,
+        2.1150596141815186,
+        3.4118077754974365,
+        3.7633838653564453
+      ]
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.00390625,
+      "hold96": 0.228515625,
+      "decay": -0.224609375,
+      "fresh": 0.19140625,
+      "switch": 0.181640625,
+      "switch64": 0.0625,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 101,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.010115996934473515,
+      "capture32": 0.31402587890625,
+      "pulses": [
+        0.015625,
+        0.015625,
+        0.015625,
+        0.01953125,
+        0.05859375,
+        0.181640625
+      ],
+      "forward_threshold": null,
+      "reverse_n": 88,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.034090910106897354
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 88,
+        "reached": 4,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 777,
+      "method": "ce_migration",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "caca2bcb1f3f5312c6e0cec62f1822c575a29a995d97bc217a64e55174335b25",
+      "path": "v3_ckpts/selective_b/ce_migration_777.pt"
+    },
+    "halt": false,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.0,
+      "hold96": 0.001953125,
+      "decay": -0.001953125,
+      "fresh": 0.00390625,
+      "switch": 0.00390625,
+      "switch64": 0.00390625,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 2,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.21307280659675598,
+      "capture32": 0.0,
+      "pulses": [
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625
+      ],
+      "forward_threshold": null,
+      "reverse_n": 2,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 2,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.001953125,
+      "hold96": 0.001953125,
+      "decay": 0.0,
+      "fresh": 0.00390625,
+      "switch": 0.00390625,
+      "switch64": 0.005859375,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 3,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.19808977842330933,
+      "capture32": 0.0,
+      "pulses": [
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625
+      ],
+      "forward_threshold": null,
+      "reverse_n": 2,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 2,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  },
+  {
+    "model": {
+      "seed": 777,
+      "method": "ce_migration",
+      "threads": 1,
+      "steps": 3000,
+      "torch": "2.16.0+cpu",
+      "sha256": "caca2bcb1f3f5312c6e0cec62f1822c575a29a995d97bc217a64e55174335b25",
+      "path": "v3_ckpts/selective_b/ce_migration_777.pt"
+    },
+    "halt": true,
+    "24": {
+      "n": 24,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.0,
+      "hold96": 0.001953125,
+      "decay": -0.001953125,
+      "fresh": 0.00390625,
+      "switch": 0.00390625,
+      "switch64": 0.00390625,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 2,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.11681702733039856,
+      "capture32": 0.1571451872587204,
+      "pulses": [
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625
+      ],
+      "forward_threshold": null,
+      "reverse_n": 2,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 2,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    },
+    "32": {
+      "n": 32,
+      "batch": 512,
+      "kept": 0,
+      "paired": 0,
+      "hold32": 0.001953125,
+      "hold96": 0.001953125,
+      "decay": 0.0,
+      "fresh": 0.00390625,
+      "switch": 0.00390625,
+      "switch64": 0.005859375,
+      "conditional": null,
+      "paired_success": 0,
+      "latency": {
+        "n": 512,
+        "reached": 3,
+        "median": 65
+      },
+      "conditional_latency": {
+        "n": 0,
+        "reached": 0,
+        "median": null
+      },
+      "damage": 0.11957349628210068,
+      "capture32": 0.1116943359375,
+      "pulses": [
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.00390625
+      ],
+      "forward_threshold": null,
+      "reverse_n": 2,
+      "reverse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reverse_threshold": null,
+      "reverse_latency": {
+        "n": 2,
+        "reached": 0,
+        "median": 65
+      },
+      "gap_reverse_minus_forward": null
+    }
+  }
+]

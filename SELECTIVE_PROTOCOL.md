@@ -1,0 +1,8 @@
+# Phase A protocol addendum
+
+The n=12 pilot in EVIDENCE_SWITCH.md preceded this registration. Freeze the accompanying 164-line draft with these clarifications before n=24/32 diagnostics. The original file remains intact.
+
+- Keep S5 as written for audit. For the plain pre-norm residual block, token-wise constant shifts are carried through unchanged. Its raw Jacobian has spectral norm at least one. Failure alone cannot diagnose vanishing updates. Also report the mean-free projected norm and relative update size. Estimate with 12 JVP/VJP iterations on the first 16 eligible n=24 samples. For Halt hold discrete masks fixed, also report the frozen fraction.
+- Generate 512 cases per length with seed 2026. Branch after step 32, preserving all recurrent state including capture masks. Record unconditional results and the subset fully correct at 32. A1 uses the latter for recovery. For A2 report S2 over all sequences plus conditional and paired fresh-solvable results. Downstream success requires the entire suffix. S1 compares unconditioned suffix success. Latency includes failures as censored beyond the horizon. S4 counts initially correct prefix tokens.
+- A3 threshold is the first tested duration crossing 50%, distinguishing permanent-only from finite thresholds. Reverse trials start at 96 on stable forward successes. No qualifying cases means undefined.
+- Trigger Phase B for functional switch failure if raw noisy JEPA misses S2 in all three seeds at n=24 and switches on fewer than half the paired cases (old correct at 32 and fresh new correct at 96) in aggregate. This does not establish H2's matched-noise mechanism. No claim of achievement before seed expansion.

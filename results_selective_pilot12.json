@@ -1,0 +1,242 @@
+[
+  {
+    "method": "jepa_fp_noisy",
+    "seed": 42,
+    "14": {
+      "old": 500,
+      "new": 0,
+      "keep": 512,
+      "paired": 500,
+      "strict": 0,
+      "eligible": 500
+    },
+    "32": {
+      "old": 512,
+      "new": 0,
+      "keep": 507,
+      "paired": 511,
+      "strict": 0,
+      "eligible": 506
+    }
+  },
+  {
+    "method": "jepa_fp_noisy",
+    "seed": 123,
+    "14": {
+      "old": 488,
+      "new": 0,
+      "keep": 507,
+      "paired": 483,
+      "strict": 0,
+      "eligible": 483
+    },
+    "32": {
+      "old": 510,
+      "new": 3,
+      "keep": 454,
+      "paired": 458,
+      "strict": 2,
+      "eligible": 418
+    }
+  },
+  {
+    "method": "jepa_fp_noisy",
+    "seed": 777,
+    "14": {
+      "old": 506,
+      "new": 0,
+      "keep": 512,
+      "paired": 506,
+      "strict": 0,
+      "eligible": 506
+    },
+    "32": {
+      "old": 512,
+      "new": 0,
+      "keep": 506,
+      "paired": 506,
+      "strict": 0,
+      "eligible": 500
+    }
+  },
+  {
+    "method": "ce_migration",
+    "seed": 123,
+    "14": {
+      "old": 39,
+      "new": 249,
+      "keep": 350,
+      "paired": 30,
+      "strict": 10,
+      "eligible": 26
+    },
+    "32": {
+      "old": 370,
+      "new": 4,
+      "keep": 141,
+      "paired": 134,
+      "strict": 0,
+      "eligible": 69
+    }
+  },
+  {
+    "method": "ce_migration",
+    "seed": 42,
+    "14": {
+      "old": 7,
+      "new": 2,
+      "keep": 8,
+      "paired": 0,
+      "strict": 0,
+      "eligible": 0
+    },
+    "32": {
+      "old": 8,
+      "new": 0,
+      "keep": 0,
+      "paired": 0,
+      "strict": 0,
+      "eligible": 0
+    }
+  },
+  {
+    "method": "ce_migration",
+    "seed": 777,
+    "14": {
+      "old": 7,
+      "new": 10,
+      "keep": 27,
+      "paired": 0,
+      "strict": 0,
+      "eligible": 0
+    },
+    "32": {
+      "old": 19,
+      "new": 2,
+      "keep": 3,
+      "paired": 1,
+      "strict": 0,
+      "eligible": 1
+    }
+  },
+  {
+    "method": "hold_plus_migration",
+    "seed": 123,
+    "14": {
+      "old": 484,
+      "new": 435,
+      "keep": 500,
+      "paired": 474,
+      "strict": 397,
+      "eligible": 467
+    },
+    "32": {
+      "old": 381,
+      "new": 19,
+      "keep": 19,
+      "paired": 14,
+      "strict": 0,
+      "eligible": 1
+    }
+  },
+  {
+    "method": "hold_plus_migration",
+    "seed": 42,
+    "14": {
+      "old": 495,
+      "new": 470,
+      "keep": 503,
+      "paired": 491,
+      "strict": 445,
+      "eligible": 486
+    },
+    "32": {
+      "old": 426,
+      "new": 1,
+      "keep": 4,
+      "paired": 2,
+      "strict": 0,
+      "eligible": 0
+    }
+  },
+  {
+    "method": "hold_plus_migration",
+    "seed": 777,
+    "14": {
+      "old": 484,
+      "new": 443,
+      "keep": 476,
+      "paired": 459,
+      "strict": 378,
+      "eligible": 440
+    },
+    "32": {
+      "old": 353,
+      "new": 9,
+      "keep": 19,
+      "paired": 5,
+      "strict": 0,
+      "eligible": 0
+    }
+  },
+  {
+    "method": "migration_only",
+    "seed": 123,
+    "14": {
+      "old": 227,
+      "new": 491,
+      "keep": 510,
+      "paired": 227,
+      "strict": 218,
+      "eligible": 227
+    },
+    "32": {
+      "old": 512,
+      "new": 262,
+      "keep": 250,
+      "paired": 241,
+      "strict": 128,
+      "eligible": 155
+    }
+  },
+  {
+    "method": "migration_only",
+    "seed": 42,
+    "14": {
+      "old": 234,
+      "new": 510,
+      "keep": 512,
+      "paired": 234,
+      "strict": 233,
+      "eligible": 234
+    },
+    "32": {
+      "old": 512,
+      "new": 240,
+      "keep": 324,
+      "paired": 330,
+      "strict": 199,
+      "eligible": 293
+    }
+  },
+  {
+    "method": "migration_only",
+    "seed": 777,
+    "14": {
+      "old": 386,
+      "new": 500,
+      "keep": 511,
+      "paired": 385,
+      "strict": 375,
+      "eligible": 384
+    },
+    "32": {
+      "old": 512,
+      "new": 7,
+      "keep": 52,
+      "paired": 45,
+      "strict": 0,
+      "eligible": 4
+    }
+  }
+]
