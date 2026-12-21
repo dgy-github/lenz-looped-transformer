@@ -1,12 +1,24 @@
 # Do Looped Transformers Need Lenz's Law?
 
+[English](README.md) · [简体中文](README.zh-CN.md)
+
 **Short answer: the intuition survived, the mechanism did not.** Sustained computation in a
 looped Transformer does need dissipation to keep the hidden state bounded — but the dissipation
 must act on the **accumulated state**, not damp the **update increment**. Damping updates
 (the original Lenz design) over-stabilizes and kills responsiveness. Projecting the state onto
 a norm ball preserves both memory and plasticity.
 
-## Headline result
+## When should the model learn the norm constraint?
+
+With evidence changed after 512 loops, **soft training followed by a hard inference cap**
+reached **99.90% median joint success** at the training length (12) and **92.19%**
+at twice that length (24). Delayed projection scored slightly higher at length 24
+(92.97%), with more variation across seeds. All four groups used the same inference cap.
+The ten seeds and historical controls were previously examined, so this follow-up is exploratory.
+
+[English and Chinese report](CAP_SCHEDULE.md) · [Counts by seed](cap_schedule_counts.csv) · [Protocol](PREREG_cap_schedule.md)
+
+## Earlier inference-only results
 
 On a prefix-XOR task with local mixing (one weight-shared pre-norm block, d=64), a model trained
 with **randomized-time migration** (evidence flips at random computation stages) plus a
@@ -59,6 +71,8 @@ continuous capping). Full verdict: [CONTINUOUS_ADJUDICATION.md](CONTINUOUS_ADJUD
 7. **Continuous scale control — the fix.** A per-step norm cap on h, blind to injection timing,
    beats even oracle scaling at the known injection moment, and holds to T=512 (table above).
 
+8. **Training schedule.** Both delayed projection and soft penalties improved paired joint success at T=512. See the [schedule comparison](CAP_SCHEDULE.md).
+
 ## What is and is not claimed
 
 - ✅ Within this toy task: selective persistence (hold under absent/weak evidence, switch under
@@ -97,6 +111,10 @@ python randomized_train.py                    # seed checkpoints reused below
 python time_only_train.py && python time_only_eval.py   # randomized-time migration, 10 seeds
 python late128.py && python late128_scale.py  # late interventions at T=128
 python continuous_scale.py && python continuous_report.py  # scale control + adjudication data
+python continuous_train.py                    # always-projected training control
+python cap_trajectory.py                      # trajectories for both controls
+python cap_schedule.py --smoke
+python cap_schedule.py && python cap_schedule_report.py
 ```
 
 Large result files (e.g. `results_time_only.json`, ~28 MB) and new checkpoints are local;

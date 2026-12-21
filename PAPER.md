@@ -57,6 +57,8 @@ $T\in\{4,5,6\}$, test to $T=64$. **v3**: prefix-XOR with local mixing (each loop
 $i-1,i,i+1$, so length $n$ needs ≥$n$ loops), train $n=12$, test $n=12/24/32$ to $T=96$ and beyond.
 Architecture: one weight-shared pre-norm Transformer block, $d=64$, unless stated.
 
+Recent deployed looped models vary loop count at inference time to trade compute for memory, and manage KV growth across loop passes. This work addresses an orthogonal axis: when the same state is updated continuously for hundreds of steps, the accumulated state norm grows until relative updates vanish and new evidence can no longer move the state. We show that continuously projecting the accumulated state to a fixed norm (cap56), rather than damping the update itself, restores long-horizon selective persistence (joint success median 77.1% at T=512 vs. 0% uncontrolled), while one-shot rescaling collapses as the norm re-accumulates. Loop count controls depth; state scale controls whether new information still registers during sustained execution.
+
 ## 2. The original Lenz field and what went wrong in v1
 
 With $r^{(t)} = h^{(t)} - x$, the field split $u^{(t)}$ into radial/tangential parts and braked outward
@@ -190,6 +192,16 @@ dissipation must act on the accumulated state, not damp the update increment.** 
 over-stabilizes; state projection preserves memory and responsiveness together — closer, in fact, to
 physical dissipation: bounded energy without weakened response to external drive.
 
+## 10.1. When should the model learn the norm constraint?
+
+With evidence changed after 512 loops, **soft training followed by a hard inference cap**
+reached **99.90% median joint success** at the training length (12) and **92.19%**
+at twice that length (24). Delayed projection scored slightly higher at length 24
+(92.97%), with more variation across seeds. All four groups used the same inference cap.
+The ten seeds and historical controls were previously examined, so this follow-up is exploratory.
+
+[English and Chinese report](CAP_SCHEDULE.md) · [Counts by seed](cap_schedule_counts.csv) · [Protocol](PREREG_cap_schedule.md)
+
 ## 11. Limitations and open items
 
 - Toy scale only: d=64, one block, prefix-XOR/graph synthetic tasks. No claim about LLMs or reasoning loops.
@@ -197,8 +209,7 @@ physical dissipation: bounded energy without weakened response to external drive
 - Pulse selectivity threshold unlocalized between d=8 and permanent; may be excessive inertia.
 - R=56 is empirical; how optimal R scales with d, depth, task is unknown. Relation to LayerNorm residual
   scaling, DeepNorm, μP, weight decay, and SSM state decay not yet benchmarked head-to-head.
-- Training-time cap (R=56 during training) still running at adjudication; may reduce variance or
-  supersede inference-only control.
+- Applying the hard cap throughout training gave a median joint success of 2.64% at n=12, T=512. The effect depends on the schedule.
 - Next: finer pulse sweep, weak-seed analysis, a second task family, larger d/depth, baseline comparisons.
 
 ## Reproducibility
@@ -209,10 +220,16 @@ python run_rigorous.py                        # v2
 python run_v3.py all --lenz_grid 40,80,160    # v3
 python run_torque.py && python run_capture_torque.py
 python run_jepa_v3.py
-python selective_migration.py                 # selective persistence Phase A/B
+python selective_train.py && python selective_diagnostics.py && python selective_report.py
+python selective_migration.py
+python randomized_train.py
 python time_only_train.py && python time_only_eval.py
 python late128.py && python late128_scale.py
 python continuous_scale.py && python continuous_report.py
+python continuous_train.py                    # always-projected training control
+python cap_trajectory.py                      # trajectories for both controls
+python cap_schedule.py --smoke
+python cap_schedule.py && python cap_schedule_report.py
 ```
 
 Large result JSONs (e.g. results_time_only.json ~28 MB) and checkpoints are excluded from git and
