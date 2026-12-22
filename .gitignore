@@ -4,3 +4,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 v3_ckpts/
+results_time_only.json
+results_randomized.json
+error_recovery_traces.json.gz
+*.pt

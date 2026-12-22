@@ -34,7 +34,12 @@ every step. Together they reach joint hold-and-switch success (median, 10 seeds)
 for evidence injected at T=128 / 256 / 512, vs ~0% uncontrolled, passing 6 of 7 pre-registered criteria
 (1 partial). Jacobian diagnostics show no contraction attractor; stability comes from bounded accumulation.
 The Lenz intuition survives in corrected form: sustained computation needs dissipation to keep state
-bounded, but dissipation must act on the accumulated state, not damp the update increment. All results are
+bounded, but dissipation must act on the accumulated state, not damp the update increment. A subsequent
+pre-registered error-recovery study bounds the claim from the other side: maintaining the cap does **not**
+rescue errors that have already stabilized inside the constraint (autonomous-recovery criterion E6 failed),
+and where recovery does occur, mechanism tests exclude repair of the existing computation — contraction
+opens a recomputation channel rather than unlocking the wrong state (formal verdict mixed/unresolved,
+§10.2). Scale control maintains plasticity; it is not self-correction. All results are
 toy scale (d=64, one block, synthetic tasks) with wide seed variance; nothing here is claimed about LLMs.
 
 ---
@@ -192,6 +197,15 @@ dissipation must act on the accumulated state, not damp the update increment.** 
 over-stabilizes; state projection preserves memory and responsiveness together — closer, in fact, to
 physical dissipation: bounded energy without weakened response to external drive.
 
+The error-recovery study (§10.2) sharpens this conclusion in a limiting direction. Continuous capping
+*maintains* plasticity — new evidence can still move a state that has been running for hundreds of steps —
+but it does not *restore* a state that is already stably wrong inside the constraint: maintaining cap56
+gave no registered recovery gain on such errors (E6 failed), and the recovery that stronger contraction
+or new evidence produces is recomputation, not repair of the existing computation. Prevention and cure
+are different claims, and only prevention is supported. An error stabilized under the constraint appears
+to need stronger contraction to trigger recomputation, or fresh evidence; that trigger is the next
+experiment, not a result claimed here.
+
 ## 10.1. When should the model learn the norm constraint?
 
 With evidence changed after 512 loops, **soft training followed by a hard inference cap**
@@ -202,7 +216,130 @@ The ten seeds and historical controls were previously examined, so this follow-u
 
 [English and Chinese report](CAP_SCHEDULE.md) · [Counts by seed](cap_schedule_counts.csv) · [Protocol](PREREG_cap_schedule.md)
 
-## 11. Limitations and open items
+## 10.2. Error recovery: contraction opens recomputation, it does not repair
+
+The results above are about prevention: keep the state at a plastic scale and new evidence can still
+move it. A separate pre-registered study asked the cure question. Starting from an identical, stably
+wrong hidden state (wrong for ≥8 steps), fork the trajectory under different constraints with fixed
+input, and ask (i) whether scale control helps the state re-enter the correct basin, and (ii) whether
+any recovery is *correction of the existing computation* or *restart through scale contraction*
+(PREREG_error_recovery.md, frozen 2026-12-21, with a 2048-sequence natural-error pool per seed and a
+512-sequence perturbation pool; full adjudication in ERROR_RECOVERY_RESULTS.md). Seven arms
+(none / cap40 / cap56 / cap80 / cap112 / original Lenz R=80 / oracle one-time rescale) were forked
+from the same archived states, under two input conditions adjudicated separately: self-recovery
+(fixed old input) and correctability (new evidence). Natural-drift and perturbation errors were never
+pooled. The headline result is negative.
+
+**Autonomous recovery failed (E6).** Only natural-drift errors collected under cap56 itself
+(drift56) in the self-recovery condition can support an autonomous-correction claim, and that cell
+failed every registered criterion at both lengths: paired gain of cap56 over no constraint was
+3.34 percentage points at n=12 and 8.73 points at n=24 (E1 line: ≥20), recovery rate was about
+three in ten (32.07% / 30.77%; E2 line: ≥50%), and relapse was 34.57% / 54.21% (E3 line: ≤20%).
+By the pre-registered selection-bias clause, this licenses only the narrower statement: maintaining
+cap56 has no registered recovery effect on cap56-resistant errors — errors that stabilized *despite*
+the constraint. It does not show scale control can never assist recovery, and the other strata show
+it can: errors collected under the looser cap80 (drift80) passed E1–E3 in both input conditions
+(e.g. n=12 self-recovery: gain 76.77 points, recovery 85.60%, relapse 11.99%), but there the fork-time
+projection to cap56 is itself part of the treatment, so those cells cannot support E6. The pattern
+across strata is "correctable by new evidence or by stronger contraction, not autonomously
+self-correcting under the maintained constraint." One registered ordering also failed on a technical
+segment: E4 required recovery(none) ≤ recovery(lenz80) < recovery(cap56), and in all four
+self-recovery cells lenz80 recovered slightly *less* than no constraint (e.g. 12.21% vs 14.84% at
+n=12/drift80/self), while remaining far below cap56 (85.60%). The substantive direction — update
+damping is much weaker than state projection — holds; the frozen ordering does not.
+
+**Mechanism: correction is excluded; the formal verdict is mixed.** Six cells passed E1 and entered
+the mechanism sub-study (M1 information ablation, M2 recovery time vs fresh computation, M3 linear
+probe; correction vs restart required M1 and M2 to agree). M1 pointed to restart in all six cells:
+cap56 minus scramble (random orthogonal rotation of the wrong state, norm preserved, direction
+destroyed) was only −4.30 to +8.16 percentage points, far from the ≥20-point correction line and
+inside the ≤10-point restart band; in two cells scrambling was slightly *better* than keeping the
+original direction, and shuffling token states recovered to near cap56 levels. The retained direction
+of the wrong state is not load-bearing. M2 pointed away from correction in all six cells: recovery
+took 1.07–2.17× as long as fresh recomputation from the input anchor (correction predicted ≤0.5×),
+and reset recovered at ~100% in every cell, faster and more completely than keeping the wrong state.
+Only one cell fell inside the registered restart band (0.8–1.25×); the other five were slower than
+pure restart predicts, so by the frozen rule the formal verdict is **mixed/unresolved** (one cell
+restart, five mixed) and we do not claim "restart" as the adjudicated result. What the evidence does
+exclude is correction: recovery is not faster than recomputation, and it does not depend on the wrong
+state's direction. M3 adds a nuance: a linear probe reads the correct answer from the wrong state at
+84.85–92.83% accuracy (chance 50%), so the information is present but behaviorally inaccessible —
+and, per M1, the recovery process does not use it. The accurate summary is that contraction opens a
+recomputation channel: it returns the state to a plastic scale at which the input anchor re-drives
+the computation, with the wrong state's residue acting as drag rather than as a substrate to repair.
+
+**Exploratory observations (not registered criteria).** In the drift56/self cell at n=12, tightening
+to cap40 recovered 64.21% versus cap56's 32.07%, suggesting stronger contraction can trigger the
+recomputation that maintaining cap56 cannot. Oracle one-time rescaling recovered 95.63% but relapsed
+77.71% (durable recovery only 21.31%): one-time contraction enters the correct region but cannot hold
+it, which is the mirror image of §9 — continuous constraint's value is preventing relapse and
+maintaining plasticity, not entering the region. Whether a detected-stable-error trigger that
+temporarily tightens the cap recovers durably is the natural next pre-registration; it is not tested
+here.
+
+[Full report](ERROR_RECOVERY_RESULTS.md) · [Pre-registration](PREREG_error_recovery.md) ·
+[Supplement](SUPPLEMENT_error_recovery_2048.md) · [Seed data](ERROR_RECOVERY_RESULTS.csv) ·
+[Norm trajectories n=12](RECOVERY_NORMS_n12.svg) · [n=24](RECOVERY_NORMS_n24.svg)
+
+## 11. Relation to existing scale-control mechanisms
+
+Several established mechanisms control activation scale, and it is worth stating precisely how the
+controller studied here differs from each — in *what* it acts on, *when* it acts, and *what success
+means*. We have not benchmarked these head-to-head in our setting (§12); the distinctions below are
+mechanistic, not claims of superiority.
+
+**Normalization (LayerNorm / RMSNorm, pre-norm residuals)** (Ba et al. 2016; Zhang & Sennrich 2019).
+Normalization rescales the *input to each sublayer*, keeping the branch computation well-conditioned,
+but in a pre-norm residual stream the accumulated state $h$ itself is never projected: its norm is
+free to grow with depth or loop count, and empirically here it does (55.8 at $T=32$ → 188.8 at
+$T=128$) despite a pre-norm block. Our cap acts on the accumulated state itself, after every update.
+The two are complementary rather than substitutes: normalization conditions each update; state
+projection bounds what the updates accumulate into. Whether an architecture that normalizes the
+residual stream directly (e.g. post-norm variants at matched quality) removes the relative-scale
+pathology is an open empirical question we flag rather than assume away.
+
+**Depth-scaling prescriptions (DeepNorm, μP, residual-branch scaling)** (Wang et al. 2022;
+μP [TODO: verify citation]). These scale the *increment* — down-weighting each residual branch as
+depth grows — so that total accumulation stays bounded at the *trained* depth. That is the right
+tool when depth is fixed at training time. Our setting differs in that the loop count at inference
+exceeds anything trained, and the evidence that must influence the state arrives *after*
+accumulation. Increment damping, applied at inference, is exactly the original Lenz intervention,
+and it over-stabilizes: hold 87.9%, switch 2.7% (§8). Damping the update and projecting the state
+are algebraically similar and functionally opposite here, because only the former also shrinks the
+new information's contribution.
+
+**Weight decay and parameter regularization.** These act on parameters during training, shaping
+the function $f_\theta$, not the trajectory $h^{(t)}$ at inference. They cannot respond to how long
+a particular state has been accumulating, and in a weight-shared loop the same parameters serve
+every step, so there is no per-step parameter to decay.
+
+**State decay in SSMs and gated recurrence** (selective SSMs [TODO: verify citation]). Selective
+state-space models and gated RNNs decay the state multiplicatively,
+$h \leftarrow \alpha_t h + \text{input}$, with $\alpha_t$ learned and input-dependent. This is
+the closest relative: it also acts on the accumulated state. Two differences remain. First, decay
+is *forgetting* — it attenuates old content toward zero, trading memory for responsiveness —
+whereas norm capping is direction-preserving projection: it removes only excess scale, and hold
+accuracy *improved* as scale shrank (§8), suggesting the content was intact and only its scale was
+pathological. Second, the decay gate is learned within the training horizon; our controller is
+parameter-free and injection-blind, which is what lets it extrapolate to $T=512$ without
+recalibration — at the cost of the expressiveness a learned gate could offer inside its horizon.
+A learned, scale-aware gate trained with randomized horizons is a natural successor experiment.
+
+**Halting and equilibrium methods (ACT, PonderNet, Deep Equilibrium Models).** These answer
+*when to stop* or *what fixed point to converge to*. Selective persistence asks a different
+question: a state that must keep running, hold its answer under weak evidence, and revise it under
+sustained evidence. Our Jacobian diagnostics (§9) show no contraction attractor, so the stability
+we observe is not equilibrium convergence; and capture+halt (§4), while effective at stopping,
+cannot switch at all (§6). Halting and scale control address orthogonal failure modes.
+
+In short: existing mechanisms condition the update, scale the increment for a known depth,
+regularize parameters, forget old state, or decide when to stop. None of them bounds the
+accumulated state's scale, direction-preservingly and without learned parameters, so that new
+evidence retains a fixed relative influence $\rho = \|\mathrm{inj}(x)\|/\|h\|$ over unbounded
+sustained computation. That specific gap — and the joint hold-and-switch criterion that exposes
+it — is the contribution claimed here, at toy scale.
+
+## 12. Limitations and open items
 
 - Toy scale only: d=64, one block, prefix-XOR/graph synthetic tasks. No claim about LLMs or reasoning loops.
 - Wide seed variance throughout (cap56 joint IQR at T=512: [51, 92]; some seeds respond weakly).
@@ -211,6 +348,11 @@ The ten seeds and historical controls were previously examined, so this follow-u
   scaling, DeepNorm, μP, weight decay, and SSM state decay not yet benchmarked head-to-head.
 - Applying the hard cap throughout training gave a median joint success of 2.64% at n=12, T=512. The effect depends on the schedule.
 - Next: finer pulse sweep, weak-seed analysis, a second task family, larger d/depth, baseline comparisons.
+- Error recovery (§10.2) is bounded by its selection design: drift56 errors are by construction
+  cap56-resistant, several strata have few seeds with eligible errors (4–10), and the mechanism verdict
+  is formally mixed/unresolved, not restart. No autonomous self-correction is claimed.
+- Next: finer pulse sweep, weak-seed analysis, a second task family, larger d/depth, baseline comparisons,
+  and a pre-registered triggered-tightening (cap40) recovery test.
 
 ## Reproducibility
 
@@ -230,13 +372,19 @@ python continuous_train.py                    # always-projected training contro
 python cap_trajectory.py                      # trajectories for both controls
 python cap_schedule.py --smoke
 python cap_schedule.py && python cap_schedule_report.py
+python recovery2048_run.py && python recovery2048_probe.py && python recovery2048_report.py  # error recovery (§10.2)
+python verify_recovery2048.py
 ```
 
-Large result JSONs (e.g. results_time_only.json ~28 MB) and checkpoints are excluded from git and
+Large result JSONs (e.g. results_time_only.json ~28 MB), the error-recovery state traces
+(error_recovery_traces.json.gz ~43 MB) and fork checkpoints are excluded from git and
 regenerated by scripts. Pre-registrations and result reports are in the repo root.
 
 ## References
 
+- Ba, Kiros & Hinton (2016). *Layer Normalization*. arXiv:1607.06450.
+- Zhang & Sennrich (2019). *Root Mean Square Layer Normalization*. NeurIPS. arXiv:1910.07467.
+- Wang et al. (2022). *DeepNet: Scaling Transformers to 1,000 Layers*. arXiv:2203.00555.
 - Dehghani et al. (2018). *Universal Transformers*. ICLR 2019.
 - Graves (2016). *Adaptive Computation Time for Recurrent Neural Networks*. arXiv:1603.08983.
 - Banino et al. (2021). *PonderNet: Learning to Ponder*. arXiv:2107.05407.

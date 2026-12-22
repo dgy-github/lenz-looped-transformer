@@ -2,3 +2,8 @@ PREREG_continuous_scale_control.md text eol=lf
 PREREG_randomized_migration.md text eol=lf
 PREREG_randomized_time_only.md text eol=lf
 PREREG_cap_schedule.md text eol=lf
+PREREG_error_recovery.md text eol=lf
+SUPPLEMENT_error_recovery_2048.md -text
+PREREG_recovery.md -text
+PREREG_recovery_combo.md -text
+PREREG_repeated_evidence.md -text

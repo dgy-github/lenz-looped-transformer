@@ -72,6 +72,18 @@ continuous capping). Full verdict: [CONTINUOUS_ADJUDICATION.md](CONTINUOUS_ADJUD
    beats even oracle scaling at the known injection moment, and holds to T=512 (table above).
 
 8. **Training schedule.** Both delayed projection and soft penalties improved paired joint success at T=512. See the [schedule comparison](CAP_SCHEDULE.md).
+9. **Error recovery — prevention is not cure.** Forking identical stably-wrong states under different
+   constraints (pre-registered, 2048-sequence natural pool): maintaining cap56 does **not** rescue
+   errors that stabilized inside the constraint (autonomous-recovery criterion E6 failed; gain
+   3.34/8.73 points at n=12/24 vs a 20-point line, recovery ~30%, relapse 34.57%/54.21%). Where
+   recovery does occur (looser-cap errors, new evidence, stronger contraction), mechanism tests
+   exclude repair of the existing computation: scrambling the wrong state's direction costs nothing
+   (cap56−scramble −4.30 to +8.16 points, six cells), recovery is slower than fresh recomputation
+   (1.07–2.17×), and a probe reads the answer from the wrong state (84.85–92.83%) without the
+   recovery using it. Formal verdict mixed/unresolved; contraction opens a recomputation channel,
+   it does not unlock the wrong state. Exploratory: cap40 recovered 64.21% where cap56 recovered
+   32.07%; one-time oracle rescaling recovered 95.63% but relapsed 77.71%.
+   Full adjudication: [ERROR_RECOVERY_RESULTS.md](ERROR_RECOVERY_RESULTS.md).
 
 ## What is and is not claimed
 
@@ -79,6 +91,8 @@ continuous capping). Full verdict: [CONTINUOUS_ADJUDICATION.md](CONTINUOUS_ADJUD
   sustained evidence) to T=512, requiring both randomized-time migration training and continuous
   state-scale control. Jacobian diagnostics show **no contraction attractor** (spectral norm ≈3.3–3.5);
   stability comes from bounded accumulation, not a contractive basin.
+- ❌ No autonomous self-correction: scale control maintains plasticity but does not rescue errors
+  already stabilized inside the constraint (E6 failed, §10.2 of PAPER.md).
 - ❌ Nothing about LLM scale. d=64, one block, synthetic task, wide seed variance
   (cap56 joint IQR at T=512: [51, 92]). Pulse selectivity threshold is extreme (d≤8: no switch;
   only permanent evidence switches) and not yet localized.
@@ -91,11 +105,13 @@ continuous capping). Full verdict: [CONTINUOUS_ADJUDICATION.md](CONTINUOUS_ADJUD
   [PREREG_capture.md](PREREG_capture.md), [PREREG_jepa.md](PREREG_jepa.md),
   [PREREG_selective_persistence.md](PREREG_selective_persistence.md),
   [PREREG_randomized_time_only.md](PREREG_randomized_time_only.md),
-  [PREREG_continuous_scale_control.md](PREREG_continuous_scale_control.md) (frozen, SHA-256 in repo)
+  [PREREG_continuous_scale_control.md](PREREG_continuous_scale_control.md) (frozen, SHA-256 in repo),
+  [PREREG_error_recovery.md](PREREG_error_recovery.md) (frozen)
 - Results: [SELECTIVE_A_RESULTS.md](SELECTIVE_A_RESULTS.md), [SELECTIVE_B_RESULTS.md](SELECTIVE_B_RESULTS.md),
   [TIME_ONLY_RESULTS.md](TIME_ONLY_RESULTS.md), [LATE128_RESULTS.md](LATE128_RESULTS.md),
   [CONTINUOUS_DATA.md](CONTINUOUS_DATA.md), [CONTINUOUS_ADJUDICATION.md](CONTINUOUS_ADJUDICATION.md),
-  [REVIEW_torque_capture.md](REVIEW_torque_capture.md)
+  [REVIEW_torque_capture.md](REVIEW_torque_capture.md),
+  [ERROR_RECOVERY_RESULTS.md](ERROR_RECOVERY_RESULTS.md)
 
 ## Reproduce
 
@@ -115,7 +131,10 @@ python continuous_train.py                    # always-projected training contro
 python cap_trajectory.py                      # trajectories for both controls
 python cap_schedule.py --smoke
 python cap_schedule.py && python cap_schedule_report.py
+python recovery2048_run.py && python recovery2048_probe.py && python recovery2048_report.py
+python verify_recovery2048.py
 ```
 
-Large result files (e.g. `results_time_only.json`, ~28 MB) and new checkpoints are local;
+Large result files (e.g. `results_time_only.json`, ~28 MB;
+`error_recovery_traces.json.gz`, ~43 MB) and new checkpoints are local;
 scripts regenerate them. Training uses checkpoint-every-100-steps with resume.
